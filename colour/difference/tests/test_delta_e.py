@@ -398,6 +398,20 @@ class TestDelta_E_CIE1994:
                     xp_assert_close(actual, gradient, atol=TOLERANCE_ABSOLUTE_TESTS)
 
 
+    def test_float32_delta_E_CIE1994(self, float64_bindings: Callable) -> None:
+        """
+        Test that :func:`colour.difference.delta_e.delta_E_CIE1994`
+        definition computes no float64 intermediates in float32 sessions.
+        """
+
+        assert (
+            float64_bindings(
+                delta_E_CIE1994, [60.25, 2.68, 7.92], [59.17, 2.82, 6.73]
+            )
+            == 0
+        )
+
+
 class TestIntermediateAttributes_CIE2000:
     """
     Define :func:`colour.difference.delta_e.intermediate_attributes_CIE2000`
@@ -872,6 +886,20 @@ class TestDelta_E_CIE2000:
                         xp_assert_close(actual, expected, atol=TOLERANCE_ABSOLUTE_TESTS)
 
 
+    def test_float32_delta_E_CIE2000(self, float64_bindings: Callable) -> None:
+        """
+        Test that :func:`colour.difference.delta_e.delta_E_CIE2000`
+        definition computes no float64 intermediates in float32 sessions.
+        """
+
+        assert (
+            float64_bindings(
+                delta_E_CIE2000, [60.25, 2.68, 7.92], [59.17, 2.82, 6.73]
+            )
+            == 0
+        )
+
+
 class TestDelta_E_CMC:
     """
     Define :func:`colour.difference.delta_e.delta_E_CMC` definition unit tests
@@ -1124,6 +1152,20 @@ class TestDelta_E_CMC:
                 ):
                     xp_assert_close(actual, expected, atol=TOLERANCE_ABSOLUTE_TESTS)
                     xp_assert_close(actual, gradient, atol=TOLERANCE_ABSOLUTE_TESTS)
+
+
+    def test_float32_delta_E_CMC(self, float64_bindings: Callable) -> None:
+        """
+        Test that :func:`colour.difference.delta_e.delta_E_CMC`
+        definition computes no float64 intermediates in float32 sessions.
+        """
+
+        assert (
+            float64_bindings(
+                delta_E_CMC, [60.25, 2.68, 7.92], [59.17, 2.82, 6.73]
+            )
+            == 0
+        )
 
 
 class TestDelta_E_ITP:
