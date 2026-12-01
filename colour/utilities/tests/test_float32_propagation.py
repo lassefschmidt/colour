@@ -90,6 +90,15 @@ DEFINITIONS: dict[str, Callable[[], Any]] = {
     "ICtCp_to_RGB HLG": lambda: colour.ICtCp_to_RGB(
         _f32(0.07, 0, 0.04), method="ITU-R BT.2100-2 HLG"
     ),
+    "delta_E_CIE1994": lambda: colour.difference.delta_E_CIE1994(
+        _f32(60.25, 2.68, 7.92), _f32(59.17, 2.82, 6.73)
+    ),
+    "delta_E_CIE2000": lambda: colour.difference.delta_E_CIE2000(
+        _f32(60.25, 2.68, 7.92), _f32(59.17, 2.82, 6.73)
+    ),
+    "delta_E_CMC": lambda: colour.difference.delta_E_CMC(
+        _f32(60.25, 2.68, 7.92), _f32(59.17, 2.82, 6.73)
+    ),
     "delta_E_DIN99": lambda: colour.difference.delta_E_DIN99(
         _f32(60.25, 2.68, 7.92), _f32(59.17, 2.82, 6.73)
     ),
