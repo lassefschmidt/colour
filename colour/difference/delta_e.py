@@ -34,6 +34,10 @@ References
 -   :cite:`Melgosa2013b` : Melgosa, M. (2013). CIE / ISO new standard:
     CIEDE2000. http://www.color.org/events/colorimetry/\
 Melgosa_CIEDE2000_Workshop-July4.pdf
+-   :cite:`Sharma2004` : Sharma, G., Wu, W., Dalal, E. N., & Celik, M. U.
+    (2004). Mathematical discontinuities in CIEDE2000 color difference
+    computations. Proceedings of the IS&T/SID Twelfth Color Imaging Conference,
+    334-339. https://hajim.rochester.edu/ece/sites/gsharma/papers/cic04ciede2000.pdf
 -   :cite:`Sharma2005b` : Sharma, G., Wu, W., & Dalal, E. N. (2005). The
     CIEDE2000 color-difference formula: Implementation notes, supplementary
     test data, and mathematical observations. Color Research & Application,
@@ -56,7 +60,6 @@ if typing.TYPE_CHECKING:
     )
 
 from colour.algebra import euclidean_distance
-from colour.hints import cast
 from colour.utilities import (
     MixinDataclassArithmetic,
     array_namespace,
@@ -399,12 +402,17 @@ dH=np.float64(0.0015891...))
     delta_B = b_1 - b_2
 
     radical = delta_A**2 + delta_B**2 - delta_C**2
-    delta_H_squared = xp.where(radical > 0, radical, 0.0)
+    # Avoid subtractive roundoff in the neutral-colour hue term.
+    neutral_colour = ((a_1 == 0) & (b_1 == 0)) | ((a_2 == 0) & (b_2 == 0))
+    delta_H_squared = xp.where(
+        neutral_colour,
+        2 * (C_1 * C_2 - a_1 * a_2 - b_1 * b_2),
+        xp.where(radical > 0, radical, 0.0),
+    )
 
     L = delta_L / (k_L * s_L)
     C = delta_C / (k_C * s_C)
-    # Keep the squared hue term: sqrt(0) followed by squaring introduces
-    # an infinite forward derivative even when the final distance is regular.
+    # Keep hue squared to avoid a singular sqrt-then-square backward pass.
     H_squared = delta_H_squared / (k_H * s_H) ** 2
 
     d_E = as_float(xp.sqrt(L**2 + C**2 + H_squared))
@@ -490,7 +498,7 @@ def intermediate_attributes_CIE2000(
 
     References
     ----------
-    :cite:`Melgosa2013b`, :cite:`Sharma2005b`
+    :cite:`Melgosa2013b`, :cite:`Sharma2004`, :cite:`Sharma2005b`
 
     Examples
     --------
@@ -514,6 +522,7 @@ delta_H_p=np.float64(0.0105030...), R_T=np.float64(-3...))
     L_1, a_1, b_1 = tsplit(Lab_1)
     L_2, a_2, b_2 = tsplit(Lab_2)
 
+    # Guard the jointly neutral limit; single-neutral gradients can diverge.
     neutral = (a_1 == 0) & (b_1 == 0) & (a_2 == 0) & (b_2 == 0)
     C_1_ab = xp.where(neutral, 0, xp.hypot(xp.where(neutral, 1, a_1), b_1))
     C_2_ab = xp.where(neutral, 0, xp.hypot(xp.where(neutral, 1, a_2), b_2))
@@ -522,7 +531,11 @@ delta_H_p=np.float64(0.0105030...), R_T=np.float64(-3...))
     C_bar_ab_7 = C_bar_ab**7
 
     G_ratio = C_bar_ab_7 / (C_bar_ab_7 + 25.0**7)
-    G = 0.5 * (1 - xp.where(neutral, 0, xp.sqrt(xp.where(neutral, 1, G_ratio))))
+    # Guard before sqrt to avoid 0 * inf in backward; restore exact zero.
+    zero_G_ratio = G_ratio == 0
+    G = 0.5 * (
+        1 - xp.where(zero_G_ratio, 0, xp.sqrt(xp.where(zero_G_ratio, 1, G_ratio)))
+    )
 
     a_p_1 = (1 + G) * a_1
     a_p_2 = (1 + G) * a_2
@@ -530,6 +543,7 @@ delta_H_p=np.float64(0.0105030...), R_T=np.float64(-3...))
     C_p_1 = xp.where(neutral, 0, xp.hypot(xp.where(neutral, 1, a_p_1), b_1))
     C_p_2 = xp.where(neutral, 0, xp.hypot(xp.where(neutral, 1, a_p_2), b_2))
 
+    # Guard atan2(0, 0) only in the jointly neutral limit.
     h_p_1 = xp.where(
         xp.logical_and(b_1 == 0, a_p_1 == 0),
         0,
@@ -563,9 +577,14 @@ delta_H_p=np.float64(0.0105030...), R_T=np.float64(-3...))
         xp=xp,
     )
 
+    # Only the jointly neutral root is removable.
     delta_H_p = (
         2
-        * xp.where(neutral, 0, xp.sqrt(xp.where(neutral, 1, C_p_1_m_2)))
+        * xp.where(
+            neutral,
+            0,
+            xp.sqrt(xp.where(neutral, 1, C_p_1_m_2)),
+        )
         * xp.sin(xp_radians(delta_h_p / 2))
     )
 
@@ -603,7 +622,11 @@ delta_H_p=np.float64(0.0105030...), R_T=np.float64(-3...))
 
     C_bar_p_7 = C_bar_p**7
     R_C_ratio = C_bar_p_7 / (C_bar_p_7 + 25.0**7)
-    R_C = 2 * xp.where(neutral, 0, xp.sqrt(xp.where(neutral, 1, R_C_ratio)))
+    # Guard the inactive zero-chroma root for autodiff.
+    zero_R_C_ratio = R_C_ratio == 0
+    R_C = 2 * xp.where(
+        zero_R_C_ratio, 0, xp.sqrt(xp.where(zero_R_C_ratio, 1, R_C_ratio))
+    )
 
     L_bar_p_2 = (L_bar_p - 50) ** 2
     S_L = 1 + ((0.015 * L_bar_p_2) / xp.sqrt(20 + L_bar_p_2))
@@ -620,8 +643,8 @@ delta_H_p=np.float64(0.0105030...), R_T=np.float64(-3...))
         S_H,
         delta_L_p,
         delta_C_p,
-        cast("NDArrayFloat", delta_H_p),
-        cast("NDArrayFloat", R_T),
+        delta_H_p,
+        R_T,
     )
 
 
@@ -728,9 +751,16 @@ def delta_E_CIE2000(
             :math:`\\Delta E_{00}`
         -   Sample structure: Homogeneous (without texture)
 
+    -   Gradients can be undefined when only one colour is neutral; see the
+        example below.
+    -   At hue-branch discontinuities, autodiff may return finite derivatives
+        of the selected branch although the full function is not differentiable
+        :cite:`Sharma2004,Sharma2005b`. These boundaries are not explicitly
+        detected or masked.
+
     References
     ----------
-    :cite:`Melgosa2013b`, :cite:`Sharma2005b`
+    :cite:`Melgosa2013b`, :cite:`Sharma2004`, :cite:`Sharma2005b`
 
     Examples
     --------
@@ -758,6 +788,30 @@ dH=np.float64(0.0022239...))
     DeltaE_Specification_CIE2000(dE=np.float64(0.8412338...), \
 dL=np.float64(0.8335333...), dC=np.float64(0.1135407...), \
 dH=np.float64(0.0022239...))
+
+    The one-sided slope of squared colour difference grows without bound for
+    this neutral-blue pair as the perturbation approaches zero:
+
+    >>> neutral = np.array([50.0, 0.0, 0.0])
+    >>> blue = np.array([51.0, 0.0, -40.0])
+    >>> direction = np.array([0.0, -0.5, -np.sqrt(3) / 2])
+    >>> steps = np.array([1e-4, 1e-8, 1e-12])
+    >>> baseline = delta_E_CIE2000(neutral, blue) ** 2
+    >>> perturbed = neutral + steps[:, None] * direction
+    >>> slopes = (delta_E_CIE2000(perturbed, blue) ** 2 - baseline) / steps
+    >>> [f"{slope:.2e}" for slope in slopes]
+    ['-2.23e+03', '-2.20e+05', '-2.20e+07']
+
+    At a hue separation of 180 degrees, a tiny Cartesian perturbation can cross
+    a jump in the distance. A finite autodiff result at the boundary only
+    describes the selected branch:
+
+    >>> Lab_1 = np.array([50.0, 0.0, 10.0])
+    >>> Lab_2 = np.array([55.0, 0.0, -20.0])
+    >>> offsets = np.array([-1e-6, 0.0, 1e-6])
+    >>> pairs = Lab_1 + offsets[:, None] * np.array([0.0, 1.0, 0.0])
+    >>> [f"{value:.6f}" for value in delta_E_CIE2000(pairs, Lab_2)]
+    ['24.436911', '24.436911', '23.136137']
     """
 
     S_L, S_C, S_H, delta_L_p, delta_C_p, delta_H_p, R_T = (
@@ -928,7 +982,9 @@ dH=np.float64(0.0037676...))
 
     C_4 = C_1 * C_1 * C_1 * C_1
     f_ratio = C_4 / (C_4 + 1900)
-    f = xp.where(neutral, 0, xp.sqrt(xp.where(neutral, 1, f_ratio)))
+    # Guard before sqrt to avoid 0 * inf in backward; restore exact zero.
+    zero_f_ratio = f_ratio == 0
+    f = xp.where(zero_f_ratio, 0, xp.sqrt(xp.where(zero_f_ratio, 1, f_ratio)))
     s_h = s_C * (f * t + 1 - f)
 
     delta_L = L_1 - L_2
@@ -936,7 +992,13 @@ dH=np.float64(0.0037676...))
     delta_A = a_1 - a_2
     delta_B = b_1 - b_2
     radical = delta_A**2 + delta_B**2 - delta_C**2
-    delta_H_squared = xp.where(radical > 0, radical, 0.0)
+    # Avoid subtractive roundoff in the neutral-colour hue term.
+    neutral_colour = ((a_1 == 0) & (b_1 == 0)) | ((a_2 == 0) & (b_2 == 0))
+    delta_H_squared = xp.where(
+        neutral_colour,
+        2 * (C_1 * C_2 - a_1 * a_2 - b_1 * b_2),
+        xp.where(radical > 0, radical, 0.0),
+    )
 
     L = delta_L / (l * s_L)
     C = delta_C / (c * s_C)

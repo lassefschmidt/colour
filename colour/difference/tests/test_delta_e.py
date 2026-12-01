@@ -22,7 +22,7 @@ import numpy as np
 import pytest
 
 from colour.algebra import euclidean_distance
-from colour.constants import TOLERANCE_ABSOLUTE_TESTS
+from colour.constants import DTYPE_FLOAT_DEFAULT, TOLERANCE_ABSOLUTE_TESTS
 from colour.difference import (
     delta_E_CIE1976,
     delta_E_CIE1994,
@@ -38,6 +38,7 @@ from colour.utilities import (
     caching_enable,
     domain_range_scale,
     ignore_numpy_errors,
+    set_default_float_dtype,
     xp_as_array,
     xp_assert_close,
     xp_reshape,
@@ -618,6 +619,36 @@ class TestDelta_E_CIE2000:
         cases = np.array(list(set(product(cases, repeat=3))))
         delta_E_CIE2000(cases, cases)
         delta_E_CIE2000(cases, cases, additional_data=True)
+
+    @pytest.mark.parametrize("perturb_first", [False, True])
+    def test_hue_branch_one_sided_limits(
+        self, xp: ModuleType, perturb_first: bool
+    ) -> None:
+        """Retain the standard discontinuity at opposite adjusted hue angles."""
+
+        first = xp_as_array([50.0, 0.0, 10.0], xp=xp)
+        second = xp_as_array([55.0, 0.0, -20.0], xp=xp)
+        steps = xp_as_array([1e-2, 1e-3, 1e-4], xp=xp)
+        direction = xp_as_array([0.0, 1.0, 0.0], xp=xp)
+        offsets = steps[:, None] * direction
+
+        if perturb_first:
+            lower = delta_E_CIE2000(first - offsets, second)
+            upper = delta_E_CIE2000(first + offsets, second)
+            upper_limit = 23.136136834010145
+        else:
+            lower = delta_E_CIE2000(first, second - offsets)
+            upper = delta_E_CIE2000(first, second + offsets)
+            upper_limit = 23.136127557147917
+
+        # Independent 80-decimal limits: mean hue 180 below, 360 or 0 above.
+        lower_limit = 24.43691076157017
+        xp_assert_close(lower[-1], lower_limit, atol=5e-5, rtol=0)
+        xp_assert_close(upper[-1], upper_limit, atol=5e-5, rtol=0)
+        xp_assert_close(delta_E_CIE2000(first, second), lower_limit, atol=5e-5, rtol=0)
+        jumps = lower - upper
+        xp_assert_close(jumps / jumps[-1], xp.ones_like(jumps), rtol=0.005)
+        assert bool(xp.all(jumps > 1))
 
     def test_delta_E_CIE2000_Sharma2004(self, xp: ModuleType) -> None:
         """
@@ -1673,3 +1704,350 @@ class TestDelta_E_HyCH:
         assert xp.isfinite(gradient_2).all()
         assert xp.any(gradient_1 != 0)
         assert xp.any(gradient_2 != 0)
+
+
+class TestDelta_E_Autodiff:
+    """
+    Define automatic differentiation tests for the
+    :mod:`colour.difference.delta_e` colour-difference definitions.
+
+    Each definition must propagate a finite, non-zero reverse-mode gradient to
+    both colour inputs, a prerequisite for differentiable and inverse-design
+    pipelines.
+
+    Notes
+    -----
+    -   :func:`colour.difference.delta_e.delta_E_CIE2000` and
+        :func:`colour.difference.delta_e.delta_E_HyCH` are regression guards:
+        both previously detached the graph through :func:`dataclasses.astuple`,
+        which deep-copies the intermediate non-leaf tensors.
+    """
+
+    @pytest.mark.parametrize(
+        "function",
+        [
+            delta_E_CIE1976,
+            delta_E_CIE1994,
+            delta_E_CIE2000,
+            delta_E_CMC,
+            delta_E_ITP,
+            delta_E_HyAB,
+            delta_E_HyCH,
+        ],
+        ids=lambda function: function.__name__,
+    )
+    def test_autodiff_delta_E(
+        self, xp: ModuleType, autodiff: Callable, function: Callable
+    ) -> None:
+        """
+        Test that the definition preserves automatic differentiation to both
+        inputs.
+        """
+
+        # Value caching returns a clone still attached to the first saved graph,
+        # breaking a second backward pass.
+        with caching_enable(False):
+            _delta_E, (gradient_1, gradient_2), _inputs = autodiff(
+                function,
+                [48.0, -0.1, 12.0],
+                [50.6, -0.11, 14.8],
+            )
+
+        assert xp.isfinite(gradient_1).all()
+        assert xp.isfinite(gradient_2).all()
+        assert xp.any(gradient_1 != 0)
+        assert xp.any(gradient_2 != 0)
+
+        if function in (delta_E_CIE1994, delta_E_CIE2000, delta_E_CMC):
+            # A nonzero distance between neutral colours has zero first
+            # chromatic derivatives, despite its singular intermediate norms.
+            for additional_data in (False, True):
+
+                def distance(
+                    first: typing.Any,
+                    second: typing.Any,
+                    additional_data: bool = additional_data,
+                ) -> typing.Any:
+                    result = function(first, second, additional_data=additional_data)
+                    return result.dE if additional_data else result
+
+                with caching_enable(False):
+                    _value, gradients, inputs = autodiff(
+                        distance,
+                        [[50.0, 0.0, 0.0], [48.0, -0.1, 12.0]],
+                        [[60.0, 0.0, 0.0], [50.6, -0.11, 14.8]],
+                    )
+                    for gradient in gradients:
+                        xp_assert_close(
+                            gradient[0, 1:],
+                            [0.0, 0.0],
+                            atol=TOLERANCE_ABSOLUTE_TESTS,
+                        )
+                    if xp.__name__.startswith("jax"):
+                        jax = pytest.importorskip("jax")
+                        forward = jax.jacfwd(distance, argnums=(0, 1))(*inputs)
+                        reverse = jax.jacrev(distance, argnums=(0, 1))(*inputs)
+                        for actual, expected in zip(forward, reverse, strict=True):
+                            xp_assert_close(
+                                actual, expected, atol=TOLERANCE_ABSOLUTE_TESTS
+                            )
+
+        if function in (delta_E_CIE1994, delta_E_CMC):
+            # The final distance is regular even when its hue component is zero.
+            with caching_enable(False):
+                _value, gradients, inputs = autodiff(
+                    function, [50.0, 10.0, 20.0], [60.0, 10.0, 20.0]
+                )
+                if xp.__name__.startswith("jax"):
+                    jax = pytest.importorskip("jax")
+                    forward = jax.jacfwd(function, argnums=(0, 1))(*inputs)
+                    reverse = jax.jacrev(function, argnums=(0, 1))(*inputs)
+                    for actual, expected, gradient in zip(
+                        forward, reverse, gradients, strict=True
+                    ):
+                        xp_assert_close(actual, expected, atol=TOLERANCE_ABSOLUTE_TESTS)
+                        xp_assert_close(actual, gradient, atol=TOLERANCE_ABSOLUTE_TESTS)
+
+    @staticmethod
+    def _value_and_gradients(
+        xp: ModuleType, function: Callable, first: typing.Any, second: typing.Any
+    ) -> tuple:
+        """Evaluate values and first-order gradients for both inputs."""
+
+        if xp.__name__ == "numpy":
+            pytest.skip("Automatic differentiation requires *JAX* or *PyTorch*.")
+
+        first = xp_as_array(first, xp=xp)
+        second = xp_as_array(second, xp=xp)
+        if xp.__name__ == "torch":
+            first = first.detach().clone().requires_grad_(True)
+            second = second.detach().clone().requires_grad_(True)
+            value = function(first, second)
+
+            return value, xp.autograd.grad(xp.sum(value), (first, second))
+
+        jax = pytest.importorskip("jax")
+
+        def objective(a: typing.Any, b: typing.Any) -> tuple:
+            value = function(a, b)
+
+            return xp.sum(value), value
+
+        (_total, value), gradients = jax.value_and_grad(
+            objective, argnums=(0, 1), has_aux=True
+        )(first, second)
+
+        return value, gradients
+
+    @pytest.mark.parametrize("function", [delta_E_CIE2000, delta_E_CMC])
+    @pytest.mark.parametrize("dtype", [np.float32, np.float64])
+    def test_positive_chroma_power_underflow_gradients(
+        self, xp: ModuleType, function: Callable, dtype: type
+    ) -> None:
+        """Keep smooth chromatic derivatives when higher chroma powers underflow."""
+
+        original_dtype = DTYPE_FLOAT_DEFAULT
+        set_default_float_dtype(dtype)
+        try:
+            scale = 1e-13 if dtype is np.float32 else 1e-90
+            first = xp_as_array([50.0, scale, 2 * scale], dtype=dtype, xp=xp)
+            second = xp_as_array([51.0, 3 * scale, 4 * scale], dtype=dtype, xp=xp)
+            with caching_enable(False):
+                value, gradients = self._value_and_gradients(
+                    xp, function, first, second
+                )
+            assert bool(xp.all(xp.isfinite(value)))
+            for gradient in gradients:
+                assert bool(xp.all(xp.isfinite(gradient)))
+
+            # Leading near-neutral Cartesian derivatives; divide out tiny scale.
+            weights = [2.25, 1.0] if function is delta_E_CIE2000 else [1 / 0.638**2] * 2
+            expected = 2 * xp_as_array(weights, dtype=dtype, xp=xp) / value
+            xp_assert_close(gradients[0][1:] / scale, -expected, rtol=1e-5, atol=0)
+            xp_assert_close(gradients[1][1:] / scale, expected, rtol=1e-5, atol=0)
+        finally:
+            set_default_float_dtype(original_dtype)
+
+    @pytest.mark.parametrize("squared", [False, True])
+    @pytest.mark.parametrize("additional_data", [False, True])
+    def test_CIE2000_hue_branch_gradient_at_discontinuity(
+        self, xp: ModuleType, squared: bool, additional_data: bool
+    ) -> None:
+        """A finite selected-branch derivative does not imply differentiability."""
+
+        def distance(a: typing.Any, b: typing.Any) -> typing.Any:
+            result: typing.Any = delta_E_CIE2000(a, b, additional_data=additional_data)
+            value = result.dE if additional_data else result
+            return value**2 if squared else value
+
+        first = xp_as_array([[50.0, 0.0, 10.0], [55.0, 0.0, -20.0]], xp=xp)
+        second = xp_as_array([[55.0, 0.0, -20.0], [50.0, 0.0, 10.0]], xp=xp)
+        direction = xp_as_array([0.0, 1.0, 0.0], xp=xp)
+        with caching_enable(False):
+            value, gradients = self._value_and_gradients(xp, distance, first, second)
+            assert bool(xp.all(xp.isfinite(value)))
+            for gradient in gradients:
+                assert bool(xp.all(xp.isfinite(gradient)))
+
+            # A backward stencil stays in the branch selected at exactly 180.
+            epsilon = float(xp.finfo(value.dtype).eps)
+            step = epsilon ** (1 / 3) * float(xp.max(xp.abs(first[:, 1:])))
+            branch_slope = (
+                3 * value
+                - 4 * distance(first - step * direction, second)
+                + distance(first - 2 * step * direction, second)
+            ) / (2 * step)
+            xp_assert_close(
+                gradients[0][:, 1],
+                branch_slope,
+                rtol=0.005 if epsilon >= np.finfo(np.float32).eps else 1e-6,
+                atol=5e-4 if epsilon >= np.finfo(np.float32).eps else 1e-7,
+            )
+
+            crossing_slopes = xp.stack(
+                [
+                    (
+                        distance(first + step * direction, second)
+                        - distance(first - step * direction, second)
+                    )
+                    / (2 * step)
+                    for step in (1e-2, 1e-3, 1e-4)
+                ]
+            )
+
+        # Across the jump, central differences diverge as 1 / step.
+        xp_assert_close(
+            crossing_slopes[1:] / crossing_slopes[:-1],
+            xp.full_like(crossing_slopes[1:], 10),
+            rtol=0.005,
+        )
+        assert bool(
+            xp.all(xp.abs(crossing_slopes[-1]) > 100 * (1 + xp.abs(gradients[0][:, 1])))
+        )
+
+    @pytest.mark.parametrize("squared", [False, True])
+    @pytest.mark.parametrize("additional_data", [False, True])
+    def test_CIE2000_gradients_on_both_sides_of_hue_branch(
+        self, autodiff: Callable, squared: bool, additional_data: bool
+    ) -> None:
+        """Verify Cartesian gradients numerically without crossing the boundary."""
+
+        def distance(a: typing.Any, b: typing.Any) -> typing.Any:
+            result: typing.Any = delta_E_CIE2000(a, b, additional_data=additional_data)
+            value = result.dE if additional_data else result
+            return value**2 if squared else value
+
+        with caching_enable(False):
+            autodiff(
+                distance,
+                [
+                    [50.0, -0.25, 10.0],
+                    [50.0, 0.25, 10.0],
+                    [55.0, -0.25, -20.0],
+                    [55.0, 0.25, -20.0],
+                ],
+                [
+                    [55.0, 0.0, -20.0],
+                    [55.0, 0.0, -20.0],
+                    [50.0, 0.0, 10.0],
+                    [50.0, 0.0, 10.0],
+                ],
+            )
+
+    @pytest.mark.parametrize("additional_data", [False, True])
+    def test_CIE2000_single_neutral_gradient_is_undefined(
+        self, xp: ModuleType, additional_data: bool
+    ) -> None:
+        """Do not silently manufacture finite gradients at genuine singularities."""
+
+        def distance(a: typing.Any, b: typing.Any) -> typing.Any:
+            if additional_data:
+                return delta_E_CIE2000(a, b, additional_data=True).dE
+
+            return delta_E_CIE2000(a, b)
+
+        with caching_enable(False):
+            value, gradients = self._value_and_gradients(
+                xp,
+                distance,
+                [[50.0, 0.0, 0.0], [50.0, -1.0, 2.0]],
+                [[50.0, -1.0, 2.0], [50.0, 0.0, 0.0]],
+            )
+
+        # The forward values remain the published Sharma neutral-colour pair.
+        xp_assert_close(value, [2.3669, 2.3669], atol=5e-5)
+        assert not bool(xp.all(xp.isfinite(gradients[0][0, 1:])))
+        assert not bool(xp.all(xp.isfinite(gradients[1][1, 1:])))
+
+    def test_CIE2000_neutral_rotation_has_unbounded_slope(self) -> None:
+        """Distinguish a square-root singularity from finite-difference noise."""
+
+        neutral = np.array([50.0, 0.0, 0.0])
+        blue = np.array([51.0, 0.0, -40.0])
+        direction = np.array([0.0, -0.5, -np.sqrt(3) / 2])
+        steps = np.array([1e-4, 1e-8, 1e-12])
+        baseline = delta_E_CIE2000(neutral, blue) ** 2
+        changes = np.array(
+            [
+                delta_E_CIE2000(neutral + step * direction, blue) ** 2 - baseline
+                for step in steps
+            ]
+        )
+        slopes = changes / steps
+        assert np.all(np.diff(np.abs(slopes)) > 0)
+        # Changes scale as sqrt(step), giving slopes proportional to 1/sqrt(step).
+        # Independent 80-decimal evaluation of this pair/direction gives the
+        # limiting coefficient of sqrt(step), not a finite ordinary derivative.
+        expected_sqrt_coefficient = -22.02204005385642
+        np.testing.assert_allclose(
+            changes / np.sqrt(steps),
+            expected_sqrt_coefficient,
+            rtol=0.02,
+        )
+
+    @pytest.mark.parametrize("function", [delta_E_CIE1994, delta_E_CMC])
+    def test_neutral_hue_component_is_exact_zero(
+        self, xp: ModuleType, function: Callable
+    ) -> None:
+        """Avoid an artificial hue difference caused by subtractive roundoff."""
+
+        first = xp_as_array([50.0, 0.0, 0.0], xp=xp)
+        second = xp_as_array([50.0, 2.0, 3.0], xp=xp)
+        for a, b in ((first, second), (second, first)):
+            xp_assert_close(function(a, b, additional_data=True).dH, 0, rtol=0, atol=0)
+
+    @pytest.mark.parametrize("chroma_factor", [1e-12, 1.0, 1e12])
+    def test_neutral_CMC_retains_small_weighted_distances(
+        self, xp: ModuleType, chroma_factor: float
+    ) -> None:
+        """Avoid subtracting large weighted terms to recover a tiny distance."""
+
+        first = xp_as_array([50.0, 0.0, 0.0], xp=xp)
+        # sqrt(13)**2 can round below 13, creating a false positive hue term
+        # in the subtractive expression and overwhelming tiny weighted chroma.
+        second = xp_as_array([50.0, 2.0, 3.0], xp=xp)
+        expected = np.sqrt(13) / (chroma_factor * 0.638)
+        xp_assert_close(
+            delta_E_CMC(first, second, c=chroma_factor),
+            expected,
+            rtol=TOLERANCE_ABSOLUTE_TESTS,
+            atol=0,
+        )
+
+    @pytest.mark.parametrize(
+        "function", [delta_E_CIE1994, delta_E_CIE2000, delta_E_CMC]
+    )
+    def test_squared_distance_gradients_near_neutral(
+        self, autodiff: Callable, function: Callable
+    ) -> None:
+        """Verify actual derivatives away from the neutral singularity."""
+
+        def distance(first: typing.Any, second: typing.Any) -> typing.Any:
+            return function(first, second) ** 2
+
+        with caching_enable(False):
+            autodiff(
+                distance,
+                [[50.0, 1e-3, -2e-3], [55.0, 12.0, -24.0]],
+                [[51.0, 1.0, 1.0], [56.0, 13.0, -23.0]],
+            )

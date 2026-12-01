@@ -144,6 +144,55 @@ When dispatch is enabled, **Colour** inspects the input arrays to determine
 which backend to use. Pass a *JAX* array and the computation runs in *JAX*;
 pass a *PyTorch* tensor and it runs in *PyTorch*.
 
+Colour Differences at Singular Inputs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Automatic differentiation does not make every standard colour-difference
+formula differentiable at every input. An exact match has no unique ordinary
+gradient for the unsquared distance. A neutral colour has ``a* = b* = 0``;
+its chroma norm is not differentiable at that point. *CIEDE2000* additionally
+has hue-branch discontinuities :cite:`Sharma2004,Sharma2005b`.
+
+Higher chroma powers can underflow to zero even for positive chroma. Guarding
+their square roots avoids nonfinite intermediate derivatives without adding an
+epsilon or changing the computed forward values.
+
+For *CIE 1994* and *CMC*, neutral-colour evaluation preserves the Cartesian
+terms using the identities:
+
+.. math::
+
+    \Delta H^2 &= 2(C_1 C_2 - a_1 a_2 - b_1 b_2), \\
+    \Delta a^2 + \Delta b^2 &= \Delta C^2 + \Delta H^2.
+
+The dot-product expression is used only at exactly neutral colours, where it
+makes the hue difference exactly zero instead of a roundoff residual.
+The original difference expression is kept elsewhere to avoid cancellation
+between large chroma and dot products. No weighted positive terms are subtracted
+to recover small distances.
+
+For *CIEDE2000*, a single neutral colour paired with a chromatic colour can
+produce a genuine square-root singularity through its rotation term. Even the
+squared distance can have unbounded directional slopes there. No finite gradient
+can exactly represent that behaviour. Such gradients remain undefined and may
+contain NaNs; they are not replaced with zeros. Smooth regions, including
+near-neutral colours away from the singularity, retain the standard derivatives.
+
+When the adjusted hue angles are 180 degrees apart, changing the hue branch
+can produce a jump in *CIEDE2000* :cite:`Sharma2004,Sharma2005b`. Autodiff
+can return finite derivatives of the selected branch at that boundary, where
+the full function has no derivative. These boundaries are not explicitly
+detected or masked; a finite-gradient check alone cannot establish
+differentiability. Within each smooth branch, gradients retain their usual
+meaning. Squaring the distance does not remove a jump.
+
+See :func:`colour.difference.delta_E_CIE2000` for numerical examples of the
+neutral singularity and the hue-branch discontinuity.
+
+Optimisation requiring finite gradients through every colour must explicitly
+choose a smooth surrogate or a different objective. Such an approximation must
+not be reported as the exact standard colour difference.
+
 Writing Backend-Aware Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
