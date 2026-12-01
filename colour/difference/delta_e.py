@@ -338,6 +338,12 @@ def delta_E_CIE1994(
         ``Lab_2`` and ``Lab_1`` thus one colour must be understood to be the
         reference against which a sample colour is compared.
 
+    -   At neutral colours, an equivalent Cartesian expression preserves the
+        linear chromatic terms. Selecting zero for the remaining norm
+        subgradients gives a generalized gradient consistent with symmetric
+        finite differences, not a unique classical derivative. An exact-zero
+        distance selects zero.
+
     References
     ----------
     :cite:`Lindbloom2011a`
@@ -386,11 +392,11 @@ dH=np.float64(0.0015891...))
     k_C = 1
     k_H = 1
 
-    # Only the composite distance has a regular chromatic limit when both
-    # colours are neutral. Keep its inactive norms away from their singularity.
-    neutral = (a_1 == 0) & (b_1 == 0) & (a_2 == 0) & (b_2 == 0)
-    C_1 = xp.where(neutral, 0, xp.hypot(xp.where(neutral, 1, a_1), b_1))
-    C_2 = xp.where(neutral, 0, xp.hypot(xp.where(neutral, 1, a_2), b_2))
+    # Guard each neutral chroma norm against undefined hypot(0, 0) gradients.
+    neutral_1 = (a_1 == 0) & (b_1 == 0)
+    neutral_2 = (a_2 == 0) & (b_2 == 0)
+    C_1 = xp.where(neutral_1, 0, xp.hypot(xp.where(neutral_1, 1, a_1), b_1))
+    C_2 = xp.where(neutral_2, 0, xp.hypot(xp.where(neutral_2, 1, a_2), b_2))
 
     s_L = 1
     s_C = 1 + k_1 * C_1
@@ -402,10 +408,9 @@ dH=np.float64(0.0015891...))
     delta_B = b_1 - b_2
 
     radical = delta_A**2 + delta_B**2 - delta_C**2
-    # Avoid subtractive roundoff in the neutral-colour hue term.
-    neutral_colour = ((a_1 == 0) & (b_1 == 0)) | ((a_2 == 0) & (b_2 == 0))
+    # Use the dot-product form at neutral colours to retain chromatic slopes.
     delta_H_squared = xp.where(
-        neutral_colour,
+        neutral_1 | neutral_2,
         2 * (C_1 * C_2 - a_1 * a_2 - b_1 * b_2),
         xp.where(radical > 0, radical, 0.0),
     )
@@ -415,12 +420,23 @@ dH=np.float64(0.0015891...))
     # Keep hue squared to avoid a singular sqrt-then-square backward pass.
     H_squared = delta_H_squared / (k_H * s_H) ** 2
 
-    d_E = as_float(xp.sqrt(L**2 + C**2 + H_squared))
+    d_E_squared = L**2 + C**2 + H_squared
+    zero_distance = d_E_squared == 0
+    # Guard before sqrt to avoid 0 * inf in backward; restore exact zero.
+    d_E = as_float(
+        xp.where(zero_distance, 0, xp.sqrt(xp.where(zero_distance, 1, d_E_squared)))
+    )
 
     if not additional_data:
         return d_E
 
-    H = xp.sqrt(delta_H_squared) / (k_H * s_H)
+    # Select a zero gradient at the diagnostic hue minimum.
+    zero_hue_difference = delta_H_squared == 0
+    H = xp.where(
+        zero_hue_difference,
+        0,
+        xp.sqrt(xp.where(zero_hue_difference, 1, delta_H_squared)),
+    ) / (k_H * s_H)
 
     return DeltaE_Specification_CIE1994(
         d_E,
@@ -751,8 +767,8 @@ def delta_E_CIE2000(
             :math:`\\Delta E_{00}`
         -   Sample structure: Homogeneous (without texture)
 
-    -   Gradients can be undefined when only one colour is neutral; see the
-        example below.
+    -   Automatic differentiation selects zero at an exact match. Gradients
+        can be undefined when only one colour is neutral; see the example below.
     -   At hue-branch discontinuities, autodiff may return finite derivatives
         of the selected branch although the full function is not differentiable
         :cite:`Sharma2004,Sharma2005b`. These boundaries are not explicitly
@@ -828,7 +844,12 @@ dH=np.float64(0.0022239...))
 
     xp = array_namespace(L)
 
-    d_E = as_float(xp.sqrt(L**2 + C**2 + H**2 + R_T * C * H))
+    d_E_squared = L**2 + C**2 + H**2 + R_T * C * H
+    zero_distance = d_E_squared == 0
+    # Guard before sqrt to avoid 0 * inf in backward; restore exact zero.
+    d_E = as_float(
+        xp.where(zero_distance, 0, xp.sqrt(xp.where(zero_distance, 1, d_E_squared)))
+    )
 
     if not additional_data:
         return d_E
@@ -934,6 +955,12 @@ def delta_E_CMC(
     | ``Lab_2``  | 100                   | 1                 |
     +------------+-----------------------+-------------------+
 
+    -   At neutral colours, an equivalent Cartesian expression preserves the
+        linear chromatic terms. Selecting zero for the remaining norm
+        subgradients gives a generalized gradient consistent with symmetric
+        finite differences, not a unique classical derivative. An exact-zero
+        distance selects zero.
+
     References
     ----------
     :cite:`Lindbloom2009f`
@@ -965,14 +992,19 @@ dH=np.float64(0.0037676...))
     L_1, a_1, b_1 = tsplit(Lab_1)
     L_2, a_2, b_2 = tsplit(Lab_2)
 
-    # Only the composite distance has a regular chromatic limit when both
-    # colours are neutral. Keep its inactive norms away from their singularity.
-    neutral = (a_1 == 0) & (b_1 == 0) & (a_2 == 0) & (b_2 == 0)
-    C_1 = xp.where(neutral, 0, xp.hypot(xp.where(neutral, 1, a_1), b_1))
-    C_2 = xp.where(neutral, 0, xp.hypot(xp.where(neutral, 1, a_2), b_2))
+    # Guard each neutral chroma norm against undefined hypot(0, 0) gradients.
+    neutral_1 = (a_1 == 0) & (b_1 == 0)
+    neutral_2 = (a_2 == 0) & (b_2 == 0)
+    C_1 = xp.where(neutral_1, 0, xp.hypot(xp.where(neutral_1, 1, a_1), b_1))
+    C_2 = xp.where(neutral_2, 0, xp.hypot(xp.where(neutral_2, 1, a_2), b_2))
     s_L = xp.where(L_1 < 16, 0.511, (0.040975 * L_1) / (1 + 0.01765 * L_1))
     s_C = 0.0638 * C_1 / (1 + 0.0131 * C_1) + 0.638
-    h_1 = xp_degrees(xp.atan2(b_1, xp.where(neutral, 1, a_1))) % 360
+    # Guard atan2(0, 0) for a neutral reference.
+    h_1 = xp.where(
+        C_1 == 0,
+        0,
+        xp_degrees(xp.atan2(b_1, xp.where(C_1 == 0, 1, a_1))) % 360,
+    )
 
     t = xp.where(
         xp.logical_and(h_1 >= 164, h_1 <= 345),
@@ -992,10 +1024,9 @@ dH=np.float64(0.0037676...))
     delta_A = a_1 - a_2
     delta_B = b_1 - b_2
     radical = delta_A**2 + delta_B**2 - delta_C**2
-    # Avoid subtractive roundoff in the neutral-colour hue term.
-    neutral_colour = ((a_1 == 0) & (b_1 == 0)) | ((a_2 == 0) & (b_2 == 0))
+    # Use the dot-product form at neutral colours to retain chromatic slopes.
     delta_H_squared = xp.where(
-        neutral_colour,
+        neutral_1 | neutral_2,
         2 * (C_1 * C_2 - a_1 * a_2 - b_1 * b_2),
         xp.where(radical > 0, radical, 0.0),
     )
@@ -1004,12 +1035,26 @@ dH=np.float64(0.0037676...))
     C = delta_C / (c * s_C)
     H_squared = delta_H_squared / s_h**2
 
-    d_E = as_float(xp.sqrt(L**2 + C**2 + H_squared))
+    d_E_squared = L**2 + C**2 + H_squared
+    zero_distance = d_E_squared == 0
+    # Guard before sqrt to avoid 0 * inf in backward; restore exact zero.
+    d_E = as_float(
+        xp.where(zero_distance, 0, xp.sqrt(xp.where(zero_distance, 1, d_E_squared)))
+    )
 
     if not additional_data:
         return d_E
 
-    H = xp.sqrt(delta_H_squared) / s_h
+    # Select a zero gradient at the diagnostic hue minimum.
+    zero_hue_difference = delta_H_squared == 0
+    H = (
+        xp.where(
+            zero_hue_difference,
+            0,
+            xp.sqrt(xp.where(zero_hue_difference, 1, delta_H_squared)),
+        )
+        / s_h
+    )
 
     return DeltaE_Specification_CMC(
         d_E,

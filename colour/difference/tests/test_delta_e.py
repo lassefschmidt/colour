@@ -1868,6 +1868,115 @@ class TestDelta_E_Autodiff:
         finally:
             set_default_float_dtype(original_dtype)
 
+    @pytest.mark.parametrize(
+        "function", [delta_E_CIE1994, delta_E_CIE2000, delta_E_CMC]
+    )
+    @pytest.mark.parametrize("squared", [False, True])
+    @pytest.mark.parametrize("additional_data", [False, True])
+    def test_exact_matches_select_zero_gradients(
+        self,
+        xp: ModuleType,
+        function: Callable,
+        squared: bool,
+        additional_data: bool,
+    ) -> None:
+        """Keep exact matches from poisoning other entries in a mixed batch."""
+
+        first = [
+            [55.0, 12.0, -24.0],
+            [50.0, 0.0, 0.0],
+            [0.0, 0.0, 0.0],
+            [100.0, 0.0, 0.0],
+            [48.0, -0.1, 12.0],
+        ]
+        second = [*first[:-1], [50.6, -0.11, 14.8]]
+
+        def distance(a: typing.Any, b: typing.Any) -> typing.Any:
+            result = function(a, b, additional_data=additional_data)
+            value = result.dE if additional_data else result
+
+            return value**2 if squared else value
+
+        with caching_enable(False):
+            value, gradients = self._value_and_gradients(xp, distance, first, second)
+
+        xp_assert_close(value[:4], [0.0] * 4)
+        for gradient in gradients:
+            assert xp.all(xp.isfinite(gradient))
+            xp_assert_close(gradient[:4], [[0.0] * 3] * 4)
+            assert xp.any(gradient[4] != 0)
+
+    @pytest.mark.parametrize("function", [delta_E_CIE1994, delta_E_CMC])
+    @pytest.mark.parametrize("additional_data", [False, True])
+    def test_single_neutral_colour_symmetric_gradient(
+        self,
+        xp: ModuleType,
+        autodiff: Callable,
+        function: Callable,
+        additional_data: bool,
+    ) -> None:
+        """
+        Check the generalized gradient against symmetric finite differences.
+
+        The one-sided derivatives need not agree. The Cartesian expression
+        must retain the linear chromatic terms instead of returning zero.
+        """
+
+        def distance(a: typing.Any, b: typing.Any) -> typing.Any:
+            result = function(a, b, additional_data=additional_data)
+
+            return result.dE if additional_data else result
+
+        with caching_enable(False):
+            value, gradients, _inputs = autodiff(
+                distance,
+                [[50.0, 0.0, 0.0], [51.0, 1.0, 1.0]],
+                [[51.0, 1.0, 1.0], [50.0, 0.0, 0.0]],
+            )
+
+        assert xp.all(value > 0)
+        assert xp.all(gradients[0][0, 1:] != 0)
+        assert xp.all(gradients[1][1, 1:] != 0)
+
+    @pytest.mark.parametrize(
+        ("function", "method_kwargs"),
+        [
+            (delta_E_CIE1994, {}),
+            (delta_E_CIE1994, {"textiles": True}),
+            (delta_E_CMC, {"l": 1, "c": 1}),
+            (delta_E_CMC, {"l": 2, "c": 1}),
+            (delta_E_CMC, {"l": 2, "c": 2}),
+        ],
+    )
+    def test_neutral_squared_distance_preserves_chromatic_slope(
+        self,
+        xp: ModuleType,
+        autodiff: Callable,
+        function: Callable,
+        method_kwargs: dict[str, typing.Any],
+    ) -> None:
+        """Preserve the Cartesian slope for both reference/sample orderings."""
+
+        def squared_distance(a: typing.Any, b: typing.Any) -> typing.Any:
+            return function(a, b, **method_kwargs) ** 2
+
+        with caching_enable(False):
+            _value, gradients, _inputs = autodiff(
+                squared_distance,
+                [[50.0, 0.0, 0.0], [51.0, 1.0, 1.0]],
+                [[51.0, 1.0, 1.0], [50.0, 0.0, 0.0]],
+            )
+
+        # At a neutral reference the Cartesian part is -2(a2, b2) / S_H**2.
+        hue_scale = 1.0 if function is delta_E_CIE1994 else 0.638
+        expected = -2 / hue_scale**2
+        xp_assert_close(
+            gradients[0][0, 1:],
+            [expected, expected],
+            atol=TOLERANCE_ABSOLUTE_TESTS,
+        )
+        assert xp.all(gradients[1][1, 1:] != 0)
+
     @pytest.mark.parametrize("squared", [False, True])
     @pytest.mark.parametrize("additional_data", [False, True])
     def test_CIE2000_hue_branch_gradient_at_discontinuity(
@@ -2051,3 +2160,58 @@ class TestDelta_E_Autodiff:
                 [[50.0, 1e-3, -2e-3], [55.0, 12.0, -24.0]],
                 [[51.0, 1.0, 1.0], [56.0, 13.0, -23.0]],
             )
+
+    @pytest.mark.parametrize("function", [delta_E_CIE1994, delta_E_CMC])
+    def test_zero_hue_component_selects_zero_gradient(
+        self, xp: ModuleType, function: Callable
+    ) -> None:
+        """Keep a zero diagnostic hue component differentiable by convention."""
+
+        def hue(first: typing.Any, second: typing.Any) -> typing.Any:
+            return function(first, second, additional_data=True).dH
+
+        with caching_enable(False):
+            value, gradients = self._value_and_gradients(
+                xp, hue, [50.0, 10.0, 20.0], [60.0, 10.0, 20.0]
+            )
+
+        xp_assert_close(value, 0.0)
+        for gradient in gradients:
+            xp_assert_close(gradient, [0.0, 0.0, 0.0])
+
+    @pytest.mark.parametrize(
+        "function", [delta_E_CIE1994, delta_E_CIE2000, delta_E_CMC]
+    )
+    def test_float32_singular_distance_and_gradients(
+        self, xp: ModuleType, function: Callable
+    ) -> None:
+        """Keep float32 outputs and gradients through guarded singular branches."""
+
+        original_dtype = DTYPE_FLOAT_DEFAULT
+        set_default_float_dtype(np.float32)
+        try:
+            first_values = [[55.0, 12.0, -24.0], [50.0, 0.0, 0.0]]
+            if function is delta_E_CIE2000:
+                # Its single-neutral gradient is undefined; test a nearby point.
+                first_values[1] = [50.0, 1e-3, -2e-3]
+            first = xp_as_array(
+                first_values,
+                dtype=np.float32,
+                xp=xp,
+            )
+            second = xp_as_array(
+                [[55.0, 12.0, -24.0], [51.0, 1.0, 1.0]],
+                dtype=np.float32,
+                xp=xp,
+            )
+            with caching_enable(False):
+                value, gradients = self._value_and_gradients(
+                    xp, function, first, second
+                )
+            assert value.dtype == xp.float32
+            assert xp.all(xp.isfinite(value))
+            for gradient in gradients:
+                assert gradient.dtype == xp.float32
+                assert xp.all(xp.isfinite(gradient))
+        finally:
+            set_default_float_dtype(original_dtype)

@@ -157,6 +157,11 @@ Higher chroma powers can underflow to zero even for positive chroma. Guarding
 their square roots avoids nonfinite intermediate derivatives without adding an
 epsilon or changing the computed forward values.
 
+At an exact match, the implementations select zero for the unsquared distance,
+as a minimum-norm convention at its minimum. The squared distance has a zero
+first derivative there. Guarded operands prevent inactive square roots from
+contaminating the backward graph; no epsilon is added to the standard formula.
+
 For *CIE 1994* and *CMC*, neutral-colour evaluation preserves the Cartesian
 terms using the identities:
 
@@ -165,8 +170,13 @@ terms using the identities:
     \Delta H^2 &= 2(C_1 C_2 - a_1 a_2 - b_1 b_2), \\
     \Delta a^2 + \Delta b^2 &= \Delta C^2 + \Delta H^2.
 
-The dot-product expression is used only at exactly neutral colours, where it
-makes the hue difference exactly zero instead of a roundoff residual.
+This retains linear chromatic contributions that would be lost by zeroing the
+whole clipped hue term. Selecting zero subgradients for the remaining chroma
+norms gives a generalized-gradient choice consistent with symmetric finite
+differences. The one-sided derivatives can differ, so this is not a claim that
+a unique classical derivative exists at a neutral colour. The
+dot-product expression is used only at exactly neutral colours, where it
+also makes the hue difference exactly zero instead of a roundoff residual.
 The original difference expression is kept elsewhere to avoid cancellation
 between large chroma and dot products. No weighted positive terms are subtracted
 to recover small distances.
@@ -191,7 +201,10 @@ neutral singularity and the hue-branch discontinuity.
 
 Optimisation requiring finite gradients through every colour must explicitly
 choose a smooth surrogate or a different objective. Such an approximation must
-not be reported as the exact standard colour difference.
+not be reported as the exact standard colour difference. Higher-order behaviour
+at singularities is not guaranteed by the first-order conventions above;
+a squared objective needs direct evaluation without an intermediate square root
+when its higher-order behaviour matters.
 
 Writing Backend-Aware Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
