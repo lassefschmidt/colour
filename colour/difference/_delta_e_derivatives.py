@@ -209,6 +209,59 @@ def radial_difference(xp: Any, coordinates: tuple, radii: tuple, projected: Any)
     )
 
 
+def cartesian_distance(
+    xp: Any,
+    distance: Any,
+    components: tuple,
+    displacement: tuple,
+    smaller_chroma: Any,
+    scales: tuple,
+    scale_difference: Any,
+    rotation_term: Any = None,
+) -> Any:
+    """Differentiate the chromatic chord directly in Lab coordinates.
+
+    If C and H are the weighted differences, the unweighted chord satisfies
+    dx**2 + dy**2 = (S_C*C)**2 + (S_H*H)**2. Substitution gives
+    D**2 = L**2 + (dx**2 + dy**2)/S_H**2 + B*C**2 + R_T*C*H,
+    where B = 1 - (S_C/S_H)**2. Factoring B keeps the small difference
+    between weights that round to the same value near neutral.
+    """
+    L, C, H = components
+    dx, dy = displacement
+    S_C, S_H = scales
+    D = xp.where(distance == 0, 1, distance)
+    x, y = dx / S_H, dy / S_H
+    nx, ny, nC = _ordered(xp, (x / D, y / D, C / D))
+    ratio = S_C / S_H
+    gap = scale_difference / S_H
+    d_C = gap * (1 + ratio) * nC
+    # Use S_H and its difference from S_C as independent variables.
+    # This also keeps the small scale derivative in Cartesian coordinates.
+    d_gap = ratio * nC * (C / S_H)
+    d_S_H = -(nx * x + ny * y) / S_H - gap * d_gap
+    operands = (L, dx, dy, S_H, scale_difference)
+    partials = (L / D, nx / S_H, ny / S_H, d_S_H, d_gap)
+    if rotation_term is not None:
+        d_C = d_C + (rotation_term / 2) * (H / D)
+        operands += (H, rotation_term)
+        partials += ((rotation_term / 2) * nC, (nC / 2) * H)
+    # Subtracting nearly equal weights loses at least half the working digits
+    # here. Use the existing weighted-distance rule for larger separations.
+    similar_weights = (
+        xp.abs(scale_difference) <= math.sqrt(xp.finfo(distance.dtype).eps) * S_H
+    )
+    # When the chord reaches past the neutral axis from the smaller radius,
+    # angular derivatives of the scale factors can dominate. The polar rule
+    # retains their cancellation for such unbalanced pairs.
+    close = similar_weights & (xp.hypot(dx, dy) <= smaller_chroma)
+    # An extreme CMC weight can overflow an unused partial. Its zero adjoint
+    # would still propagate NaN, so disable those partials before backward.
+    partials = tuple(xp.where(close, p, 0) for p in (*partials, d_C))
+    cartesian = with_partials(xp, distance, (*operands, C), partials)
+    return xp.where(close, cartesian, distance)
+
+
 def _working_precision(xp: Any, value: Any) -> Any:
     if value.dtype == xp.float32 and (
         (is_torch_namespace(xp) and value.device.type != "mps")

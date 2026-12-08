@@ -406,14 +406,15 @@ def _weights_CIE1994(
     C_1: typing.Any,
     parameters: tuple,
     *,
-    differentiate: bool,  # noqa: ARG001
+    differentiate: bool,
 ) -> tuple:
     """Scale the chroma and hue tolerances by the reference chroma."""
     k_L, K_1, K_2 = parameters
     S_C = 1 + K_1 * C_1
     S_H = 1 + K_2 * C_1
     smooth = xp.zeros_like(C_1, dtype=xp.bool)
-    return (k_L, S_C, S_H), (smooth, smooth)
+    scale_difference = (K_2 - K_1) * C_1 if differentiate else None
+    return (k_L, S_C, S_H), (smooth, smooth), scale_difference
 
 
 def _weighted_LCH(
@@ -435,7 +436,7 @@ def _weighted_LCH(
     L_2, a_2, b_2 = (second[..., i] for i in range(3))
     length = partial(ad.radius, xp) if differentiate else xp.hypot
     C_1, C_2 = length(a_1, b_1), length(a_2, b_2)
-    scales, boundaries = weighting(
+    scales, boundaries, scale_difference = weighting(
         xp, (L_1, a_1, b_1), C_1, parameters, differentiate=differentiate
     )
     S_L, S_C, S_H = scales
@@ -456,6 +457,16 @@ def _weighted_LCH(
         (neutral_1, neutral_2, zero_hue),
         differentiate=differentiate,
     )
+    if scale_difference is not None:
+        distance = ad.cartesian_distance(
+            xp,
+            distance,
+            (L, C, H),
+            (delta_a, delta_b),
+            xp.minimum(C_1, C_2),
+            (S_C, S_H),
+            scale_difference,
+        )
     if not differentiate:
         # In the standard formula, delta_H^2 = delta_a^2 + delta_b^2 -
         # delta_C^2. Keep its original rounding where the squares are safe.
@@ -681,7 +692,7 @@ def _CIE2000_intermediates(
     *,
     differentiate: bool,
 ) -> tuple:
-    attributes, _ = _terms_CIE2000(xp, first, second, differentiate=differentiate)
+    attributes, _, _ = _terms_CIE2000(xp, first, second, differentiate=differentiate)
     return attributes
 
 
@@ -781,7 +792,13 @@ def _terms_CIE2000(
         (delta_H_p, undefined_hue),
         (R_T, (neutral_1 ^ neutral_2) | opposite | red_wrap),
     )
-    return attributes, undefined_distance
+    # Preserve the difference of the weights even if both round to one.
+    cartesian = (
+        (delta_a, delta_b, xp.minimum(C_p_1, C_p_2), C_bar_p * (0.015 * T - 0.045))
+        if differentiate
+        else ()
+    )
+    return attributes, undefined_distance, cartesian
 
 
 def _lightness_weight_CIE2000(
@@ -1160,7 +1177,7 @@ def _CIE2000(
     differentiate: bool,
 ) -> tuple:
     """Combine the weighted CIEDE2000 differences with the rotation term."""
-    attributes, undefined_distance = _terms_CIE2000(
+    attributes, undefined_distance, cartesian = _terms_CIE2000(
         xp, first, second, differentiate=differentiate
     )
     (
@@ -1188,6 +1205,18 @@ def _CIE2000(
     direct = xp.sqrt(xp.where(fallback, 1, dE_squared))
     scaled = length(length(dL, dC + R_T * dH / 2), dH * xp.sqrt(1 - R_T**2 / 4))
     distance = xp.where(fallback, scaled, direct)
+    if differentiate:
+        delta_a, delta_b, smaller_chroma, scale_difference = cartesian
+        distance = ad.cartesian_distance(
+            xp,
+            distance,
+            (dL, dC, dH),
+            (delta_a, delta_b),
+            smaller_chroma,
+            (S_C, S_H),
+            scale_difference,
+            R_T,
+        )
     # Weighting each difference preserves its corresponding domain.
     return (
         (distance, undefined_distance),
@@ -1389,7 +1418,10 @@ def _weights_CMC(
         T = xp.where(F == 0, 0, T)
     S_H = chroma_scale * (F * T + 1 - F)
     hue_boundary = (angle == 164) | (angle == 345) | (angle == 55) | (angle == 282)
-    return (S_L, S_C, S_H), (L_1 == 16, hue_boundary)
+    scale_difference = (
+        chroma_scale * ((1 - chroma_weight) + F * (T - 1)) if differentiate else None
+    )
+    return (S_L, S_C, S_H), (L_1 == 16, hue_boundary), scale_difference
 
 
 @dataclass

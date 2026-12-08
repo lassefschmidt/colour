@@ -342,6 +342,23 @@ class TestDelta_E_CIE1994:
         delta_E_CIE1994(cases, cases)
         delta_E_CIE1994(cases, cases, additional_data=True)
 
+    def test_delta_E_CIE1994_transverse_gradient(
+        self, autodiff: Callable, float_dtype: type
+    ) -> None:
+        """Test the b* slopes at nearly neutral colours."""
+        a = np.float32(1e-20)
+        b = 2 * a
+        neighbour = np.nextafter(a, np.float32(np.inf))
+        _, (first, second), _ = autodiff(
+            delta_E_CIE1994,
+            np.array([50, a, b], dtype=float_dtype),
+            np.array([50, neighbour, b], dtype=float_dtype),
+            check=False,
+        )
+        # Independent high-precision slopes at the represented coordinates.
+        xp_assert_close(first[2], 5.366562997369788e-22, rtol=5e-5, atol=0)
+        xp_assert_close(second[2], -5.366563062395915e-22, rtol=5e-5, atol=0)
+
     def test_delta_E_CIE1994_gradients(
         self, xp: ModuleType, autodiff: Callable, float_dtype: type
     ) -> None:
@@ -915,6 +932,33 @@ class TestDelta_E_CIE2000:
             d_E,
             atol=max(TOLERANCE_ABSOLUTE_TESTS, 0.0001),
         )
+
+    def test_delta_E_CIE2000_transverse_gradient(
+        self, autodiff: Callable, float_dtype: type
+    ) -> None:
+        """Test the b* slopes at nearly neutral colours."""
+        a = np.float32(1e-20)
+        b = 2 * a
+        neighbour = np.nextafter(a, np.float32(np.inf))
+        _, (first, second), _ = autodiff(
+            delta_E_CIE2000,
+            np.array([50, a, b], dtype=float_dtype),
+            np.array([50, neighbour, b], dtype=float_dtype),
+            check=False,
+        )
+        # Independent high-precision slopes at the represented coordinates.
+        xp_assert_close(first[2], 8.498973182979793e-22, rtol=5e-5, atol=0)
+        xp_assert_close(second[2], -8.498973136261096e-22, rtol=5e-5, atol=0)
+
+        # Both colours are near neutral, but their chromas differ by 22
+        # orders of magnitude. The hue weight is sensitive to the first hue.
+        _, (first, _second), _ = autodiff(
+            delta_E_CIE2000,
+            np.array([50, 1e-30, 2e-30], dtype=float_dtype),
+            np.array([51, 3e-8, 4e-8], dtype=float_dtype),
+            check=False,
+        )
+        xp_assert_close(first[2], -4.0033333e-8, rtol=1e-5, atol=0)
 
     def test_delta_E_CIE2000_gradients(
         self, xp: ModuleType, autodiff: Callable, float_dtype: type
@@ -1563,6 +1607,42 @@ class TestDelta_E_CMC:
         cases = np.array(list(set(product(cases, repeat=3))))
         delta_E_CMC(cases, cases)
         delta_E_CMC(cases, cases, additional_data=True)
+
+    def test_delta_E_CMC_transverse_gradient(
+        self, autodiff: Callable, float_dtype: type
+    ) -> None:
+        """Test the b* slopes when only a* changes by one float32 step."""
+        a = np.float32(-1e-8)
+        b = np.float32(3e-8)
+        neighbour = np.nextafter(a, np.float32(np.inf))
+        _, (first, second), _ = autodiff(
+            delta_E_CMC,
+            np.array([50, a, b], dtype=float_dtype),
+            np.array([50, neighbour, b], dtype=float_dtype),
+            check=False,
+        )
+        # Independent high-precision slopes at the represented coordinates.
+        xp_assert_close(first[2], -1.3894556291292456e-16, rtol=5e-5, atol=0)
+        xp_assert_close(second[2], 6.876594323119128e-18, rtol=5e-5, atol=0)
+
+    def test_delta_E_CMC_large_chroma_weight(
+        self, autodiff: Callable, float_dtype: type
+    ) -> None:
+        """Test the Lab gradients when the chroma weight dwarfs the hue weight."""
+        c = 1e20 if float_dtype == np.float32 else 1e200
+        _, (first, second), _ = autodiff(
+            lambda a, b: delta_E_CMC(a, b, c=c),
+            np.array([52, 19, 23], dtype=float_dtype),
+            np.array([57, -8, 36], dtype=float_dtype),
+            check=False,
+        )
+        # Independent derivatives of sqrt(dL**2 + (dC/c)**2 + dH**2).
+        xp_assert_close(
+            first, [-0.028703539, 0.021567768, 0.009498748], rtol=5e-5, atol=0
+        )
+        xp_assert_close(
+            second, [0.027333122, -1.108288960, 0.266392331], rtol=5e-5, atol=0
+        )
 
     def test_delta_E_CMC_gradients(
         self, xp: ModuleType, autodiff: Callable, float_dtype: type
