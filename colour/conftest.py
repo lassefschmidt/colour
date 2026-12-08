@@ -44,6 +44,7 @@ __all__ = [
     "autodiff",
     "float32",
     "float64_bindings",
+    "float_dtype",
     "xp",
 ]
 
@@ -243,6 +244,33 @@ def xp(request: pytest.FixtureRequest) -> Generator[ModuleType, None, None]:
             yield backend
 
 
+@pytest.fixture(params=[np.float32, np.float64], ids=["float32", "float64"])
+def float_dtype(
+    xp: ModuleType, request: pytest.FixtureRequest
+) -> Generator[type, None, None]:
+    """Set float precision, skipping unsupported float64 device combinations."""
+
+    dtype = request.param
+    if (
+        dtype is np.float64
+        and xp.__name__ == "torch"
+        and xp.get_default_device().type == "mps"
+    ):
+        pytest.skip("MPS does not support float64.")
+
+    original_dtype = DTYPE_FLOAT_DEFAULT
+    torch_dtype = xp.get_default_dtype() if xp.__name__ == "torch" else None
+    set_default_float_dtype(dtype)
+    if torch_dtype is not None:
+        xp.set_default_dtype(getattr(xp, np.dtype(dtype).name))
+    try:
+        yield dtype
+    finally:
+        set_default_float_dtype(original_dtype)
+        if torch_dtype is not None:
+            xp.set_default_dtype(torch_dtype)
+
+
 @pytest.fixture
 def autodiff(xp: ModuleType) -> typing.Callable:
     """
@@ -254,13 +282,17 @@ def autodiff(xp: ModuleType) -> typing.Callable:
     keep spectral regression tests tractable. Inconclusive float32 differences
     receive an independent float64 CPU reference using the same callable and
     input values. Outputs, analytical gradients and device checks remain native,
-    and comparison tolerances are unchanged.
+    and comparison tolerances are unchanged. Pass ``check=False`` to inspect
+    singular or branch-boundary gradients with assertions in the calling test
+    instead of comparing them with central finite differences.
     """
 
     if xp.__name__ == "numpy":
         pytest.skip("Automatic differentiation requires *JAX* or *PyTorch*.")
 
-    def evaluate(function: typing.Callable, *inputs: typing.Any) -> tuple:
+    def evaluate(
+        function: typing.Callable, *inputs: typing.Any, check: bool = True
+    ) -> tuple:
         """Evaluate a function and verify its summed-output gradients."""
 
         variables: tuple[typing.Any, ...] = tuple(
@@ -287,6 +319,9 @@ def autodiff(xp: ModuleType) -> typing.Callable:
                 argnums=tuple(range(len(variables))),
                 has_aux=True,
             )(*variables)
+
+        if not check:
+            return result, gradients, variables
 
         # Outputs and analytical gradients always come from the requested
         # backend/device. A higher-precision reference below is verification
@@ -474,7 +509,9 @@ def float64_bindings(float32: None) -> typing.Callable:  # noqa: ARG001
     evaluated and their float64 outputs counted.
     """
 
-    if jax is None:
+    jax_backend = jax
+    jax_numpy = jnp
+    if jax_backend is None or jax_numpy is None:
         pytest.skip("Float64 binding counting requires *JAX*.")
 
     from jax.extend.core import jaxprs_in_params  # noqa: PLC0415
@@ -505,15 +542,18 @@ def float64_bindings(float32: None) -> typing.Callable:  # noqa: ARG001
         def evaluate() -> typing.Any:
             return arrays(
                 function(
-                    *(jnp.asarray(np.asarray(a, dtype=np.float32)) for a in inputs)
+                    *(
+                        jax_numpy.asarray(np.asarray(a, dtype=np.float32))
+                        for a in inputs
+                    )
                 )
             )
 
         with array_api_enable(True):
             try:
-                return count_jaxpr(jax.make_jaxpr(evaluate)().jaxpr)
+                return count_jaxpr(jax_backend.make_jaxpr(evaluate)().jaxpr)
             except Exception:  # noqa: BLE001
-                outputs = jax.tree_util.tree_leaves(evaluate())
+                outputs = jax_backend.tree_util.tree_leaves(evaluate())
 
         return sum(str(getattr(output, "dtype", "")) == "float64" for output in outputs)
 

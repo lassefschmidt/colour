@@ -153,58 +153,33 @@ gradient for the unsquared distance. A neutral colour has ``a* = b* = 0``;
 its chroma norm is not differentiable at that point. *CIEDE2000* additionally
 has hue-branch discontinuities :cite:`Sharma2004,Sharma2005b`.
 
-Higher chroma powers can underflow to zero even for positive chroma. Guarding
-their square roots avoids nonfinite intermediate derivatives without adding an
-epsilon or changing the computed forward values.
+For *CIE 1994*, *CIEDE2000* and *CMC*, the distance is zero at an
+exact match. Its gradient there is undefined. Squaring the returned
+distance still differentiates through this cusp. Evaluate the squared
+formula directly when its derivative at a match is needed.
 
-At an exact match, the implementations select zero for the unsquared distance,
-as a minimum-norm convention at its minimum. The squared distance has a zero
-first derivative there. Guarded operands prevent inactive square roots from
-contaminating the backward graph; no epsilon is added to the standard formula.
+Differentiability depends on which quantity is returned. For example,
+two neutral colours with different lightness have a smooth scalar distance
+with zero chromatic derivatives. The unsigned hue difference returned by
+*CIE 1994* and *CMC* has an undefined gradient at zero hue difference.
+The signed *CIEDE2000* hue difference between two chromatic colours with
+the same hue can vary smoothly through zero.
 
-For *CIE 1994* and *CMC*, neutral-colour evaluation preserves the Cartesian
-terms using the identities:
+A single neutral colour paired with a chromatic colour can give unequal
+one-sided slopes. For example, the squared *CIE 1994* distance between
+``(50, 0, 0)`` and ``(51, 1, 1)`` has one-sided ``a*`` slopes of approximately
+-1.82 and -2.18. For *CIEDE2000*, the rotation term can even give an
+unbounded slope. At opposite hues the distance can jump. The returned
+gradient at these singularities contains NaNs. See
+:func:`colour.difference.delta_E_CIE2000` for numerical examples.
 
-.. math::
-
-    \Delta H^2 &= 2(C_1 C_2 - a_1 a_2 - b_1 b_2), \\
-    \Delta a^2 + \Delta b^2 &= \Delta C^2 + \Delta H^2.
-
-This retains linear chromatic contributions that would be lost by zeroing the
-whole clipped hue term. Selecting zero subgradients for the remaining chroma
-norms gives a generalized-gradient choice consistent with symmetric finite
-differences. The one-sided derivatives can differ, so this is not a claim that
-a unique classical derivative exists at a neutral colour. The
-dot-product expression is used only at exactly neutral colours, where it
-also makes the hue difference exactly zero instead of a roundoff residual.
-The original difference expression is kept elsewhere to avoid cancellation
-between large chroma and dot products. No weighted positive terms are subtracted
-to recover small distances.
-
-For *CIEDE2000*, a single neutral colour paired with a chromatic colour can
-produce a genuine square-root singularity through its rotation term. Even the
-squared distance can have unbounded directional slopes there. No finite gradient
-can exactly represent that behaviour. Such gradients remain undefined and may
-contain NaNs; they are not replaced with zeros. Smooth regions, including
-near-neutral colours away from the singularity, retain the standard derivatives.
-
-When the adjusted hue angles are 180 degrees apart, changing the hue branch
-can produce a jump in *CIEDE2000* :cite:`Sharma2004,Sharma2005b`. Autodiff
-can return finite derivatives of the selected branch at that boundary, where
-the full function has no derivative. These boundaries are not explicitly
-detected or masked; a finite-gradient check alone cannot establish
-differentiability. Within each smooth branch, gradients retain their usual
-meaning. Squaring the distance does not remove a jump.
-
-See :func:`colour.difference.delta_E_CIE2000` for numerical examples of the
-neutral singularity and the hue-branch discontinuity.
-
-Optimisation requiring finite gradients through every colour must explicitly
-choose a smooth surrogate or a different objective. Such an approximation must
-not be reported as the exact standard colour difference. Higher-order behaviour
-at singularities is not guaranteed by the first-order conventions above;
-a squared objective needs direct evaluation without an intermediate square root
-when its higher-order behaviour matters.
+The forward calculation uses the configured floating-point precision.
+Near opposite hues, *CIEDE2000* uses the orientation of the chromatic
+vectors to distinguish the sides of the discontinuity when the computed
+angles round to 180 degrees apart. The first-order derivative calculation
+uses scaled Cartesian expressions and, where supported, wider intermediates.
+The result and input gradients retain their respective dtypes. A derivative
+outside the backend's numerical range can still overflow or underflow.
 
 Writing Backend-Aware Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
