@@ -27,10 +27,10 @@ if typing.TYPE_CHECKING:
     from collections.abc import Generator
 
     from colour.hints import (
-        Callable,
         Annotated,
         Any,
         ArrayLike,
+        Callable,
         Domain1,
         Domain10,
         Domain100,
