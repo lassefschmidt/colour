@@ -1,0 +1,1279 @@
+version,revision,backend,device,mode,dtype,workload,method,gradients,rows_per_call,calls,median_ms
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float32,1080p,CIE 1994,Off,0,3,34.216544
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float32,1080p,CIE 2000,Off,0,3,298.191434
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float32,1080p,CMC,Off,0,3,112.896353
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float32,UHD,CIE 1994,Off,0,3,177.143800
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float32,UHD,CIE 2000,Off,0,3,1267.450716
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float32,UHD,CMC,Off,0,3,508.213872
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float32,single,CIE 1994,Off,0,31,0.020206
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float32,single,CIE 2000,Off,0,31,0.058408
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float32,single,CMC,Off,0,31,0.024732
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float64,1080p,CIE 1994,Off,0,3,109.808678
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float64,1080p,CIE 2000,Off,0,3,533.459648
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float64,1080p,CMC,Off,0,3,226.590333
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float64,UHD,CIE 1994,Off,0,3,547.201570
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float64,UHD,CIE 2000,Off,0,3,2628.010498
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float64,UHD,CMC,Off,0,3,1196.902384
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float64,single,CIE 1994,Off,0,31,0.019630
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float64,single,CIE 2000,Off,0,31,0.056700
+v0.4.7,a3bfe349685f528100672e5c8ca2dfeeef64a273,numpy,cpu,eager,float64,single,CMC,Off,0,31,0.024091
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float32,1080p,CIE 1994,Off,0,3,1.050069
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float32,1080p,CIE 2000,Off,0,3,2.787529
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float32,1080p,CMC,Off,0,3,1.560795
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float32,UHD,CIE 1994,Off,0,3,7.431667
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float32,UHD,CIE 2000,Off,0,3,20.768628
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float32,UHD,CMC,Off,0,3,12.073110
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float32,single,CIE 1994,Off,0,31,0.231407
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float32,single,CIE 2000,Off,0,31,0.984525
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float32,single,CMC,Off,0,31,0.449133
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float64,1080p,CIE 1994,Off,0,3,2.937058
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float64,1080p,CIE 2000,Off,0,3,8.044190
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float64,1080p,CMC,Off,0,3,4.401259
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float64,UHD,CIE 1994,Off,0,3,16.051885
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float64,UHD,CIE 2000,Off,0,3,55.874028
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float64,UHD,CMC,Off,0,3,28.910050
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float64,single,CIE 1994,Off,0,31,0.236723
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float64,single,CIE 2000,Off,0,31,1.016443
+develop,4e0015060374ef9001a539d62f68a7f442b94780,cupy,cuda:0,eager,float64,single,CMC,Off,0,31,0.459307
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,1080p,CIE 1994,Off,0,3,26.468145
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,1080p,CIE 1994,Off (paired),0,3,29.294275
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,1080p,CIE 1994,On,0,3,70.062950
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,1080p,CIE 2000,Off,0,3,99.846916
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,1080p,CIE 2000,Off (paired),0,3,86.389516
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,1080p,CIE 2000,On,0,3,225.855953
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,1080p,CMC,Off,0,3,37.907565
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,1080p,CMC,Off (paired),0,3,49.304422
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,1080p,CMC,On,0,3,102.317014
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,UHD,CIE 1994,Off,0,3,120.773278
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,UHD,CIE 1994,Off (paired),120,3,70.439934
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,UHD,CIE 1994,On,120,3,352.853292
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,UHD,CIE 2000,Off,0,3,417.384374
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,UHD,CIE 2000,Off (paired),120,3,279.917924
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,UHD,CIE 2000,On,120,3,915.957102
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,UHD,CMC,Off,0,3,208.532107
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,UHD,CMC,Off (paired),120,3,148.785149
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,UHD,CMC,On,120,3,504.274818
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,single,CIE 1994,Off,0,31,0.372011
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,single,CIE 1994,Off (paired),0,31,0.390721
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,single,CIE 1994,On,0,31,8.761603
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,single,CIE 2000,Off,0,31,1.521094
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,single,CIE 2000,Off (paired),0,31,1.520457
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,single,CIE 2000,On,0,31,29.239718
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,single,CMC,Off,0,31,0.710264
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,single,CMC,Off (paired),0,31,0.707086
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float32,single,CMC,On,0,31,13.921211
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,1080p,CIE 1994,Off,0,3,65.104276
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,1080p,CIE 1994,Off (paired),0,3,71.581755
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,1080p,CIE 1994,On,0,3,153.678699
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,1080p,CIE 2000,Off,0,3,183.581245
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,1080p,CIE 2000,Off (paired),0,3,162.395905
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,1080p,CIE 2000,On,0,3,465.247002
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,1080p,CMC,Off,0,3,93.190468
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,1080p,CMC,Off (paired),0,3,87.252305
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,1080p,CMC,On,0,3,222.537742
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,UHD,CIE 1994,Off,0,3,245.278902
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,UHD,CIE 1994,Off (paired),120,3,166.913658
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,UHD,CIE 1994,On,120,3,539.337781
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,UHD,CIE 2000,Off,0,3,953.765793
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,UHD,CIE 2000,Off (paired),120,3,497.772455
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,UHD,CIE 2000,On,120,3,1355.302417
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,UHD,CMC,Off,0,3,437.262037
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,UHD,CMC,Off (paired),120,3,281.105613
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,UHD,CMC,On,120,3,819.338100
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,single,CIE 1994,Off,0,31,0.400278
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,single,CIE 1994,Off (paired),0,31,0.393893
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,single,CIE 1994,On,0,31,8.420917
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,single,CIE 2000,Off,0,31,1.595243
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,single,CIE 2000,Off (paired),0,31,1.545755
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,single,CIE 2000,On,0,31,27.892247
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,single,CMC,Off,0,31,0.721796
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,single,CMC,Off (paired),0,31,0.684015
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,eager,float64,single,CMC,On,0,31,13.770716
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,1080p,CIE 1994,Off,0,3,0.706895
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,1080p,CIE 1994,Off (paired),0,3,1.102548
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,1080p,CIE 1994,On,0,3,28.874809
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,1080p,CIE 2000,Off,0,13,12.352841
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,1080p,CIE 2000,Off (paired),0,3,12.468917
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,1080p,CIE 2000,On,0,3,112.385164
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,1080p,CMC,Off,0,3,5.578441
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,1080p,CMC,Off (paired),0,3,5.643499
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,1080p,CMC,On,0,3,60.175284
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,UHD,CIE 1994,Off,0,3,3.972995
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,UHD,CIE 1994,Off (paired),0,3,4.039185
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,UHD,CIE 1994,On,0,3,124.860908
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,UHD,CIE 2000,Off,0,13,48.354772
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,UHD,CIE 2000,Off (paired),0,3,48.428487
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,UHD,CIE 2000,On,0,3,458.285688
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,UHD,CMC,Off,0,3,21.252385
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,UHD,CMC,Off (paired),0,3,21.268156
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,UHD,CMC,On,0,3,242.209412
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,single,CIE 1994,Off,0,31,0.004157
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,single,CIE 1994,Off (paired),0,31,0.003531
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,single,CIE 1994,On,0,31,0.006975
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,single,CIE 2000,Off,0,31,0.004192
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,single,CIE 2000,Off (paired),0,31,0.004261
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,single,CIE 2000,On,0,31,0.010238
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,single,CMC,Off,0,31,0.003386
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,single,CMC,Off (paired),0,31,0.004583
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float32,single,CMC,On,0,31,0.007725
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,1080p,CIE 1994,Off,0,3,1.819301
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,1080p,CIE 1994,Off (paired),0,3,2.037035
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,1080p,CIE 1994,On,0,3,78.600001
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,1080p,CIE 2000,Off,0,13,34.140825
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,1080p,CIE 2000,Off (paired),0,3,34.167063
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,1080p,CIE 2000,On,0,3,223.240319
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,1080p,CMC,Off,0,3,6.673264
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,1080p,CMC,Off (paired),0,3,6.639933
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,1080p,CMC,On,0,3,124.485527
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,UHD,CIE 1994,Off,0,3,7.909098
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,UHD,CIE 1994,Off (paired),0,3,8.149968
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,UHD,CIE 1994,On,0,3,281.207198
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,UHD,CIE 2000,Off,0,13,141.091821
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,UHD,CIE 2000,Off (paired),0,3,137.873472
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,UHD,CIE 2000,On,0,3,821.123450
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,UHD,CMC,Off,0,3,26.073738
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,UHD,CMC,Off (paired),0,3,27.944356
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,UHD,CMC,On,0,3,452.221203
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,single,CIE 1994,Off,0,31,0.003695
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,single,CIE 1994,Off (paired),0,31,0.003628
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,single,CIE 1994,On,0,31,0.007318
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,single,CIE 2000,Off,0,31,0.003513
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,single,CIE 2000,Off (paired),0,31,0.004838
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,single,CIE 2000,On,0,31,0.009932
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,single,CMC,Off,0,31,0.004131
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,single,CMC,Off (paired),0,31,0.004646
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax,cpu:0,jit,float64,single,CMC,On,0,31,0.007702
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,1080p,CIE 1994,Off,0,3,1.215082
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,1080p,CIE 1994,Off (paired),0,3,1.521565
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,1080p,CIE 1994,On,0,3,12.995214
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,1080p,CIE 2000,Off,0,3,4.636963
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,1080p,CIE 2000,Off (paired),0,3,4.703420
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,1080p,CIE 2000,On,0,3,41.917785
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,1080p,CMC,Off,0,3,2.112915
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,1080p,CMC,Off (paired),0,3,2.617429
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,1080p,CMC,On,0,3,21.717931
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,UHD,CIE 1994,Off,0,3,7.152381
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,UHD,CIE 1994,Off (paired),120,3,24.103867
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,UHD,CIE 1994,On,120,3,228.372091
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,UHD,CIE 2000,Off,0,3,19.430617
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,UHD,CIE 2000,Off (paired),120,3,89.297319
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,UHD,CIE 2000,On,120,3,751.914422
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,UHD,CMC,Off,0,3,10.954782
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,UHD,CMC,Off (paired),120,3,41.561670
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,UHD,CMC,On,120,3,375.624522
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,single,CIE 1994,Off,0,31,1.073177
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,single,CIE 1994,Off (paired),0,31,1.073546
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,single,CIE 1994,On,0,31,12.030446
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,single,CIE 2000,Off,0,31,4.355330
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,single,CIE 2000,Off (paired),0,31,4.425585
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,single,CIE 2000,On,0,31,40.570115
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,single,CMC,Off,0,31,1.975302
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,single,CMC,Off (paired),0,31,2.040256
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float32,single,CMC,On,0,31,20.101809
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,1080p,CIE 1994,Off,0,3,3.075583
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,1080p,CIE 1994,Off (paired),0,3,3.081310
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,1080p,CIE 1994,On,0,3,14.937285
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,1080p,CIE 2000,Off,0,3,8.210680
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,1080p,CIE 2000,Off (paired),0,3,8.226896
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,1080p,CIE 2000,On,0,3,45.897354
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,1080p,CMC,Off,0,3,4.531813
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,1080p,CMC,Off (paired),0,3,4.524900
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,1080p,CMC,On,0,3,23.543439
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,UHD,CIE 1994,Off,0,3,16.043561
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,UHD,CIE 1994,Off (paired),120,3,24.078446
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,UHD,CIE 1994,On,120,3,234.925403
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,UHD,CIE 2000,Off,0,3,53.032253
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,UHD,CIE 2000,Off (paired),120,3,88.721370
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,UHD,CIE 2000,On,120,3,758.940074
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,UHD,CMC,Off,0,3,28.189501
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,UHD,CMC,Off (paired),120,3,41.847196
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,UHD,CMC,On,120,3,381.675880
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,single,CIE 1994,Off,0,31,1.053738
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,single,CIE 1994,Off (paired),0,31,1.069449
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,single,CIE 1994,On,0,31,12.071578
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,single,CIE 2000,Off,0,31,4.398417
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,single,CIE 2000,Off (paired),0,31,4.388924
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,single,CIE 2000,On,0,31,40.116565
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,single,CMC,Off,0,31,2.007880
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,single,CMC,Off (paired),0,31,2.011171
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,eager,float64,single,CMC,On,0,31,19.888031
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,1080p,CIE 1994,Off,0,3,0.323989
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,1080p,CIE 1994,Off (paired),0,13,0.310383
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,1080p,CIE 1994,On,0,13,0.681574
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,1080p,CIE 2000,Off,0,3,0.467187
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,1080p,CIE 2000,Off (paired),0,13,0.286759
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,1080p,CIE 2000,On,0,13,1.790248
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,1080p,CMC,Off,0,3,0.310750
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,1080p,CMC,Off (paired),0,13,0.239865
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,1080p,CMC,On,0,13,0.896111
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,UHD,CIE 1994,Off,0,3,1.380868
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,UHD,CIE 1994,Off (paired),0,13,1.462245
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,UHD,CIE 1994,On,0,13,3.242844
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,UHD,CIE 2000,Off,0,3,1.326142
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,UHD,CIE 2000,Off (paired),0,13,1.517090
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,UHD,CIE 2000,On,0,13,5.915289
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,UHD,CMC,Off,0,3,1.337290
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,UHD,CMC,Off (paired),0,13,1.359327
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,UHD,CMC,On,0,13,4.112522
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,single,CIE 1994,Off,0,31,0.018741
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,single,CIE 1994,Off (paired),0,31,0.018740
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,single,CIE 1994,On,0,31,0.026639
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,single,CIE 2000,Off,0,31,0.019203
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,single,CIE 2000,Off (paired),0,31,0.019966
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,single,CIE 2000,On,0,31,0.032188
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,single,CMC,Off,0,31,0.018871
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,single,CMC,Off (paired),0,31,0.020200
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float32,single,CMC,On,0,31,0.027545
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,1080p,CIE 1994,Off,0,3,1.085401
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,1080p,CIE 1994,Off (paired),0,13,0.917261
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,1080p,CIE 1994,On,0,13,2.227220
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,1080p,CIE 2000,Off,0,3,2.766466
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,1080p,CIE 2000,Off (paired),0,13,2.986392
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,1080p,CIE 2000,On,0,13,7.873580
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,1080p,CMC,Off,0,3,1.316697
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,1080p,CMC,Off (paired),0,13,1.093330
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,1080p,CMC,On,0,13,4.354347
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,UHD,CIE 1994,Off,0,3,3.637476
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,UHD,CIE 1994,Off (paired),0,13,3.821036
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,UHD,CIE 1994,On,0,13,8.501365
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,UHD,CIE 2000,Off,0,3,10.540429
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,UHD,CIE 2000,Off (paired),0,13,10.337899
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,UHD,CIE 2000,On,0,13,23.467628
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,UHD,CMC,Off,0,3,5.611919
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,UHD,CMC,Off (paired),0,13,5.588923
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,UHD,CMC,On,0,13,13.365399
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,single,CIE 1994,Off,0,31,0.018807
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,single,CIE 1994,Off (paired),0,31,0.019184
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,single,CIE 1994,On,0,31,0.038960
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,single,CIE 2000,Off,0,31,0.035204
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,single,CIE 2000,Off (paired),0,31,0.035571
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,single,CIE 2000,On,0,31,0.054452
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,single,CMC,Off,0,31,0.030732
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,single,CMC,Off (paired),0,31,0.030756
+develop,4e0015060374ef9001a539d62f68a7f442b94780,jax-cuda,gpu:0,jit,float64,single,CMC,On,0,31,0.045381
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float32,1080p,CIE 1994,Off,0,3,48.047510
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float32,1080p,CIE 2000,Off,0,3,295.646205
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float32,1080p,CMC,Off,0,3,116.523202
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float32,UHD,CIE 1994,Off,0,3,195.224517
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float32,UHD,CIE 2000,Off,0,3,1268.688586
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float32,UHD,CMC,Off,0,3,531.272039
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float32,single,CIE 1994,Off,0,31,0.032010
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float32,single,CIE 2000,Off,0,31,0.083776
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float32,single,CMC,Off,0,31,0.044367
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float64,1080p,CIE 1994,Off,0,3,114.717011
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float64,1080p,CIE 2000,Off,0,3,550.342865
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float64,1080p,CMC,Off,0,3,251.205408
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float64,UHD,CIE 1994,Off,0,3,572.309248
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float64,UHD,CIE 2000,Off,0,3,2675.578600
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float64,UHD,CMC,Off,0,3,1275.672062
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float64,single,CIE 1994,Off,0,31,0.031041
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float64,single,CIE 2000,Off,0,31,0.084026
+develop,4e0015060374ef9001a539d62f68a7f442b94780,numpy,cpu,eager,float64,single,CMC,Off,0,31,0.044580
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,1080p,CIE 1994,Off,0,3,9.108359
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,1080p,CIE 1994,On,0,3,45.202793
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,1080p,CIE 2000,Off,0,3,219.823847
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,1080p,CIE 2000,On,0,3,540.076952
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,1080p,CMC,Off,0,3,79.398468
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,1080p,CMC,On,0,3,209.090742
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,UHD,CIE 1994,Off,0,3,37.043138
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,UHD,CIE 1994,On,120,3,232.798292
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,UHD,CIE 2000,Off,0,3,881.663162
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,UHD,CIE 2000,On,120,3,2263.872244
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,UHD,CMC,Off,0,3,315.983835
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,UHD,CMC,On,120,3,931.504597
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,single,CIE 1994,Off,0,31,0.013244
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,single,CIE 1994,On,0,31,0.072694
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,single,CIE 2000,Off,0,31,0.013292
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,single,CIE 2000,On,0,31,0.070551
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,single,CMC,Off,0,31,0.012705
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float32,single,CMC,On,0,31,0.071641
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,1080p,CIE 1994,Off,0,3,41.396344
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,1080p,CIE 1994,On,0,3,125.313215
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,1080p,CIE 2000,Off,0,3,260.599250
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,1080p,CIE 2000,On,0,3,574.681976
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,1080p,CMC,Off,0,3,115.018944
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,1080p,CMC,On,0,3,314.598192
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,UHD,CIE 1994,Off,0,3,179.422334
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,UHD,CIE 1994,On,120,3,645.446908
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,UHD,CIE 2000,Off,0,3,1048.042464
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,UHD,CIE 2000,On,120,3,2400.223838
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,UHD,CMC,Off,0,3,476.790530
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,UHD,CMC,On,120,3,1400.449448
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,single,CIE 1994,Off,0,31,0.012683
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,single,CIE 1994,On,0,31,0.071838
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,single,CIE 2000,Off,0,31,0.012895
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,single,CIE 2000,On,0,31,0.077280
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,single,CMC,Off,0,31,0.013132
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,compiled,float64,single,CMC,On,0,31,0.073855
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,1080p,CIE 1994,Off,0,3,61.501718
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,1080p,CIE 1994,Off (paired),0,3,94.260156
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,1080p,CIE 1994,On,0,3,126.765250
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,1080p,CIE 2000,Off,0,3,267.451755
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,1080p,CIE 2000,Off (paired),0,3,288.922574
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,1080p,CIE 2000,On,0,3,622.353456
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,1080p,CMC,Off,0,3,108.345506
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,1080p,CMC,Off (paired),0,3,163.461949
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,1080p,CMC,On,0,3,222.314920
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,UHD,CIE 1994,Off,0,3,266.732183
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,UHD,CIE 1994,Off (paired),120,3,143.964974
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,UHD,CIE 1994,On,120,3,341.679476
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,UHD,CIE 2000,Off,0,3,1191.230911
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,UHD,CIE 2000,Off (paired),120,3,889.073159
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,UHD,CIE 2000,On,120,3,1773.084369
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,UHD,CMC,Off,0,3,517.445968
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,UHD,CMC,Off (paired),120,3,392.203249
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,UHD,CMC,On,120,3,846.672464
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,single,CIE 1994,Off,0,31,0.172140
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,single,CIE 1994,Off (paired),0,31,0.170269
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,single,CIE 1994,On,0,31,0.362574
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,single,CIE 2000,Off,0,31,0.715629
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,single,CIE 2000,Off (paired),0,31,0.716999
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,single,CIE 2000,On,0,31,1.336225
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,single,CMC,Off,0,31,0.294703
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,single,CMC,Off (paired),0,31,0.307066
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float32,single,CMC,On,0,31,0.659377
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,1080p,CIE 1994,Off,0,3,150.954847
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,1080p,CIE 1994,Off (paired),0,3,220.511432
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,1080p,CIE 1994,On,0,3,284.255252
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,1080p,CIE 2000,Off,0,3,542.742999
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,1080p,CIE 2000,Off (paired),0,3,541.802020
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,1080p,CIE 2000,On,0,3,1048.956207
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,1080p,CMC,Off,0,3,238.459593
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,1080p,CMC,Off (paired),0,3,386.842730
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,1080p,CMC,On,0,3,443.481370
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,UHD,CIE 1994,Off,0,3,1051.047981
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,UHD,CIE 1994,Off (paired),120,3,408.303414
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,UHD,CIE 1994,On,120,3,852.504009
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,UHD,CIE 2000,Off,0,3,3914.942535
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,UHD,CIE 2000,Off (paired),120,3,1472.513951
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,UHD,CIE 2000,On,120,3,2910.416239
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,UHD,CMC,Off,0,3,1984.412402
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,UHD,CMC,Off (paired),120,3,725.964991
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,UHD,CMC,On,120,3,1519.731492
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,single,CIE 1994,Off,0,31,0.171554
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,single,CIE 1994,Off (paired),0,31,0.176646
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,single,CIE 1994,On,0,31,0.359576
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,single,CIE 2000,Off,0,31,0.724422
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,single,CIE 2000,Off (paired),0,31,0.719647
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,single,CIE 2000,On,0,31,1.341812
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,single,CMC,Off,0,31,0.298499
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,single,CMC,Off (paired),0,31,0.301085
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch,cpu,eager,float64,single,CMC,On,0,31,0.651762
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,1080p,CIE 1994,Off,0,7,0.999661
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,1080p,CIE 1994,Off (paired),0,3,0.983001
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,1080p,CIE 1994,On,0,7,2.490625
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,1080p,CIE 2000,Off,0,7,2.433656
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,1080p,CIE 2000,Off (paired),0,3,2.478364
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,1080p,CIE 2000,On,0,7,7.196443
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,1080p,CMC,Off,0,7,1.430480
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,1080p,CMC,Off (paired),0,3,1.452729
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,1080p,CMC,On,0,7,4.328069
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,UHD,CIE 1994,Off,0,5,7.376070
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,UHD,CIE 1994,Off (paired),120,3,5.995641
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,UHD,CIE 1994,On,120,5,15.178987
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,UHD,CIE 2000,Off,0,5,20.657668
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,UHD,CIE 2000,Off (paired),120,3,22.827693
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,UHD,CIE 2000,On,120,5,48.682345
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,UHD,CMC,Off,0,5,11.907670
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,UHD,CMC,Off (paired),120,3,11.003612
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,UHD,CMC,On,120,5,26.587455
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,single,CIE 1994,Off,0,31,0.326137
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,single,CIE 1994,Off (paired),0,31,0.313716
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,single,CIE 1994,On,0,31,0.761223
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,single,CIE 2000,Off,0,31,1.299993
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,single,CIE 2000,Off (paired),0,31,1.280363
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,single,CIE 2000,On,0,31,2.609598
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,single,CMC,Off,0,31,0.590958
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,single,CMC,Off (paired),0,31,0.583348
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float32,single,CMC,On,0,31,1.379717
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,1080p,CIE 1994,Off,0,7,2.907909
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,1080p,CIE 1994,Off (paired),0,3,2.930231
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,1080p,CIE 1994,On,0,7,6.966847
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,1080p,CIE 2000,Off,0,7,8.041573
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,1080p,CIE 2000,Off (paired),0,3,8.175765
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,1080p,CIE 2000,On,0,7,22.382704
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,1080p,CMC,Off,0,7,4.373217
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,1080p,CMC,Off (paired),0,3,4.399386
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,1080p,CMC,On,0,7,13.023078
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,UHD,CIE 1994,Off,0,5,15.985444
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,UHD,CIE 1994,Off (paired),120,3,6.507551
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,UHD,CIE 1994,On,120,5,18.619535
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,UHD,CIE 2000,Off,0,5,55.659722
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,UHD,CIE 2000,Off (paired),120,3,25.601152
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,UHD,CIE 2000,On,120,5,66.250396
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,UHD,CMC,Off,0,5,28.785047
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,UHD,CMC,Off (paired),120,3,11.931569
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,UHD,CMC,On,120,5,36.684607
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,single,CIE 1994,Off,0,31,0.328964
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,single,CIE 1994,Off (paired),0,31,0.321029
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,single,CIE 1994,On,0,31,0.775404
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,single,CIE 2000,Off,0,31,1.307188
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,single,CIE 2000,Off (paired),0,31,1.273580
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,single,CIE 2000,On,0,31,2.628041
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,single,CMC,Off,0,31,0.588922
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,single,CMC,Off (paired),0,31,0.574348
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,eager,float64,single,CMC,On,0,31,1.380320
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,1080p,CIE 1994,Off,0,7,1.115407
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,1080p,CIE 1994,On,0,7,2.775906
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,1080p,CIE 2000,Off,0,7,2.473465
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,1080p,CIE 2000,On,0,7,7.364319
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,1080p,CMC,Off,0,7,1.537525
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,1080p,CMC,On,0,7,4.568597
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,UHD,CIE 1994,Off,0,5,8.191513
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,UHD,CIE 1994,On,120,5,7.014606
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,UHD,CIE 2000,Off,0,5,21.378580
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,UHD,CIE 2000,On,120,5,21.585012
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,UHD,CMC,Off,0,5,12.677576
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,UHD,CMC,On,120,5,13.456155
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,single,CIE 1994,Off,0,31,0.064452
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,single,CIE 1994,On,0,31,0.137091
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,single,CIE 2000,Off,0,31,0.192175
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,single,CIE 2000,On,0,31,0.456474
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,single,CMC,Off,0,31,0.108823
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float32,single,CMC,On,0,31,0.259513
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,1080p,CIE 1994,Off,0,7,3.281424
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,1080p,CIE 1994,On,0,7,7.751572
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,1080p,CIE 2000,Off,0,7,8.244216
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,1080p,CIE 2000,On,0,7,23.032089
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,1080p,CMC,Off,0,7,4.703500
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,1080p,CMC,On,0,7,13.757011
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,UHD,CIE 1994,Off,0,5,17.829229
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,UHD,CIE 1994,On,120,5,16.771960
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,UHD,CIE 2000,Off,0,5,57.418971
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,UHD,CIE 2000,On,120,5,61.465306
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,UHD,CMC,Off,0,5,30.602376
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,UHD,CMC,On,120,5,34.397712
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,single,CIE 1994,Off,0,31,0.068834
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,single,CIE 1994,On,0,31,0.147186
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,single,CIE 2000,Off,0,31,0.216091
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,single,CIE 2000,On,0,31,0.510399
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,single,CMC,Off,0,31,0.118954
+develop,4e0015060374ef9001a539d62f68a7f442b94780,torch-cuda,cuda:0,graph,float64,single,CMC,On,0,31,0.286356
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float32,1080p,CIE 1994,Off,0,3,5.572471
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float32,1080p,CIE 2000,Off,0,3,7.238303
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float32,1080p,CMC,Off,0,3,6.235031
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float32,UHD,CIE 1994,Off,0,3,39.142120
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float32,UHD,CIE 2000,Off,0,3,49.399919
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float32,UHD,CMC,Off,0,3,44.820599
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float32,single,CIE 1994,Off,0,31,1.359767
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float32,single,CIE 2000,Off,0,31,1.959861
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float32,single,CMC,Off,0,31,1.629058
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float64,1080p,CIE 1994,Off,0,3,16.629380
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float64,1080p,CIE 2000,Off,0,3,21.070660
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float64,1080p,CMC,Off,0,3,18.640082
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float64,UHD,CIE 1994,Off,0,3,94.870270
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float64,UHD,CIE 2000,Off,0,3,130.711256
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float64,UHD,CMC,Off,0,3,112.820007
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float64,single,CIE 1994,Off,0,31,1.369302
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float64,single,CIE 2000,Off,0,31,1.974553
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,cupy,cuda:0,eager,float64,single,CMC,Off,0,31,1.626182
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,1080p,CIE 1994,Off,0,3,119.307840
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,1080p,CIE 1994,Off (paired),0,3,124.072600
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,1080p,CIE 1994,On,0,3,711.990103
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,1080p,CIE 2000,Off,0,3,175.065685
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,1080p,CIE 2000,Off (paired),0,3,149.561380
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,1080p,CIE 2000,On,0,3,1178.256090
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,1080p,CMC,Off,0,3,126.904820
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,1080p,CMC,Off (paired),0,3,121.868831
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,1080p,CMC,On,0,3,886.958690
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,UHD,CIE 1994,Off,0,3,496.224819
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,UHD,CIE 1994,Off (paired),120,3,285.516332
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,UHD,CIE 1994,On,120,3,2122.395962
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,UHD,CIE 2000,Off,0,3,718.291826
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,UHD,CIE 2000,Off (paired),120,3,511.947315
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,UHD,CIE 2000,On,120,3,3563.597388
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,UHD,CMC,Off,0,3,605.753741
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,UHD,CMC,Off (paired),120,3,375.432266
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,UHD,CMC,On,120,3,2838.538205
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,single,CIE 1994,Off,0,31,1.926863
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,single,CIE 1994,Off (paired),0,31,1.948611
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,single,CIE 1994,On,0,31,47.877182
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,single,CIE 2000,Off,0,31,2.690469
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,single,CIE 2000,Off (paired),0,31,2.853804
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,single,CIE 2000,On,0,31,85.320426
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,single,CMC,Off,0,31,2.325404
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,single,CMC,Off (paired),0,31,2.387916
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float32,single,CMC,On,0,31,68.118260
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,1080p,CIE 1994,Off,0,3,246.625576
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,1080p,CIE 1994,Off (paired),0,3,239.621323
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,1080p,CIE 1994,On,0,3,847.282809
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,1080p,CIE 2000,Off,0,3,310.189598
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,1080p,CIE 2000,Off (paired),0,3,310.085692
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,1080p,CIE 2000,On,0,3,1324.240512
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,1080p,CMC,Off,0,3,250.396520
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,1080p,CMC,Off (paired),0,3,250.074101
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,1080p,CMC,On,0,3,1053.008581
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,UHD,CIE 1994,Off,0,3,1412.216831
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,UHD,CIE 1994,Off (paired),120,3,617.639561
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,UHD,CIE 1994,On,120,3,2512.219429
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,UHD,CIE 2000,Off,0,3,2376.040879
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,UHD,CIE 2000,Off (paired),120,3,963.867674
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,UHD,CIE 2000,On,120,3,4152.884848
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,UHD,CMC,Off,0,3,2103.872142
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,UHD,CMC,Off (paired),120,3,750.592319
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,UHD,CMC,On,120,3,3363.150741
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,single,CIE 1994,Off,0,31,2.015873
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,single,CIE 1994,Off (paired),0,31,2.027217
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,single,CIE 1994,On,0,31,47.447705
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,single,CIE 2000,Off,0,31,2.825946
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,single,CIE 2000,Off (paired),0,31,2.857613
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,single,CIE 2000,On,0,31,80.705558
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,single,CMC,Off,0,31,2.336614
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,single,CMC,Off (paired),0,31,2.347598
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,eager,float64,single,CMC,On,0,31,67.657693
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,1080p,CIE 1994,Off,0,3,10.218533
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,1080p,CIE 1994,Off (paired),0,3,15.377509
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,1080p,CIE 1994,On,0,3,247.938148
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,1080p,CIE 2000,Off,0,13,28.386209
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,1080p,CIE 2000,Off (paired),0,3,23.849431
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,1080p,CIE 2000,On,0,3,508.123457
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,1080p,CMC,Off,0,3,15.309555
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,1080p,CMC,Off (paired),0,3,21.014573
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,1080p,CMC,On,0,3,333.450313
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,UHD,CIE 1994,Off,0,3,54.636711
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,UHD,CIE 1994,Off (paired),0,3,60.654589
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,UHD,CIE 1994,On,0,3,1001.701574
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,UHD,CIE 2000,Off,0,13,109.267282
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,UHD,CIE 2000,Off (paired),0,3,111.135791
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,UHD,CIE 2000,On,0,3,2076.996842
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,UHD,CMC,Off,0,3,74.380384
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,UHD,CMC,Off (paired),0,3,79.459148
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,UHD,CMC,On,0,3,1210.923769
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,single,CIE 1994,Off,0,31,0.005271
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,single,CIE 1994,Off (paired),0,31,0.004463
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,single,CIE 1994,On,0,31,0.012135
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,single,CIE 2000,Off,0,31,0.005424
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,single,CIE 2000,Off (paired),0,31,0.005602
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,single,CIE 2000,On,0,31,0.015217
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,single,CMC,Off,0,31,0.005140
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,single,CMC,Off (paired),0,31,0.004493
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float32,single,CMC,On,0,31,0.013722
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,1080p,CIE 1994,Off,0,3,36.630422
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,1080p,CIE 1994,Off (paired),0,3,38.098440
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,1080p,CIE 1994,On,0,3,303.253936
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,1080p,CIE 2000,Off,0,13,72.988768
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,1080p,CIE 2000,Off (paired),0,3,71.573676
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,1080p,CIE 2000,On,0,3,566.880488
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,1080p,CMC,Off,0,3,43.922567
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,1080p,CMC,Off (paired),0,3,46.312155
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,1080p,CMC,On,0,3,369.646535
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,UHD,CIE 1994,Off,0,3,142.947619
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,UHD,CIE 1994,Off (paired),0,3,152.147381
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,UHD,CIE 1994,On,0,3,1163.484213
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,UHD,CIE 2000,Off,0,13,288.620902
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,UHD,CIE 2000,Off (paired),0,3,284.631142
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,UHD,CIE 2000,On,0,3,2271.614753
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,UHD,CMC,Off,0,3,175.971864
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,UHD,CMC,Off (paired),0,3,183.543658
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,UHD,CMC,On,0,3,1395.915383
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,single,CIE 1994,Off,0,31,0.005167
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,single,CIE 1994,Off (paired),0,31,0.004126
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,single,CIE 1994,On,0,31,0.015003
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,single,CIE 2000,Off,0,31,0.005341
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,single,CIE 2000,Off (paired),0,31,0.004549
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,single,CIE 2000,On,0,31,0.016681
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,single,CMC,Off,0,31,0.005224
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,single,CMC,Off (paired),0,31,0.004473
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax,cpu:0,jit,float64,single,CMC,On,0,31,0.012427
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,1080p,CIE 1994,Off,0,3,6.089791
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,1080p,CIE 1994,Off (paired),0,3,6.102165
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,1080p,CIE 1994,On,0,3,75.172501
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,1080p,CIE 2000,Off,0,3,9.039493
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,1080p,CIE 2000,Off (paired),0,3,9.003758
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,1080p,CIE 2000,On,0,3,134.030382
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,1080p,CMC,Off,0,3,7.186846
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,1080p,CMC,Off (paired),0,3,7.339117
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,1080p,CMC,On,0,3,108.140058
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,UHD,CIE 1994,Off,0,3,36.153686
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,UHD,CIE 1994,Off (paired),120,3,113.811761
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,UHD,CIE 1994,On,120,3,1285.633659
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,UHD,CIE 2000,Off,0,3,45.833361
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,UHD,CIE 2000,Off (paired),120,3,165.503115
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,UHD,CIE 2000,On,120,3,2284.062110
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,UHD,CMC,Off,0,3,44.663503
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,UHD,CMC,Off (paired),120,3,131.790705
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,UHD,CMC,On,120,3,1882.007553
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,single,CIE 1994,Off,0,31,5.591292
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,single,CIE 1994,Off (paired),0,31,5.652152
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,single,CIE 1994,On,0,31,67.466817
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,single,CIE 2000,Off,0,31,8.559569
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,single,CIE 2000,Off (paired),0,31,8.728686
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,single,CIE 2000,On,0,31,120.292746
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,single,CMC,Off,0,31,6.703139
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,single,CMC,Off (paired),0,31,6.863463
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float32,single,CMC,On,0,31,96.749697
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,1080p,CIE 1994,Off,0,3,14.920194
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,1080p,CIE 1994,Off (paired),0,3,14.994744
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,1080p,CIE 1994,On,0,3,83.341132
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,1080p,CIE 2000,Off,0,3,19.550979
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,1080p,CIE 2000,Off (paired),0,3,19.097110
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,1080p,CIE 2000,On,0,3,139.345744
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,1080p,CMC,Off,0,3,17.164597
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,1080p,CMC,Off (paired),0,3,16.603688
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,1080p,CMC,On,0,3,113.826891
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,UHD,CIE 1994,Off,0,3,87.016198
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,UHD,CIE 1994,Off (paired),120,3,115.576426
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,UHD,CIE 1994,On,120,3,1258.675205
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,UHD,CIE 2000,Off,0,3,120.103286
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,UHD,CIE 2000,Off (paired),120,3,168.468697
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,UHD,CIE 2000,On,120,3,2265.097838
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,UHD,CMC,Off,0,3,102.747322
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,UHD,CMC,Off (paired),120,3,133.853709
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,UHD,CMC,On,120,3,1865.883044
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,single,CIE 1994,Off,0,31,5.617566
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,single,CIE 1994,Off (paired),0,31,5.660038
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,single,CIE 1994,On,0,31,66.152907
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,single,CIE 2000,Off,0,31,8.598329
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,single,CIE 2000,Off (paired),0,31,8.660036
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,single,CIE 2000,On,0,31,119.459409
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,single,CMC,Off,0,31,6.777199
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,single,CMC,Off (paired),0,31,6.903728
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,eager,float64,single,CMC,On,0,31,96.078782
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,1080p,CIE 1994,Off,0,3,0.621490
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,1080p,CIE 1994,Off (paired),0,13,0.450662
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,1080p,CIE 1994,On,0,13,9.653950
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,1080p,CIE 2000,Off,0,3,0.458728
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,1080p,CIE 2000,Off (paired),0,13,0.357670
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,1080p,CIE 2000,On,0,13,18.945921
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,1080p,CMC,Off,0,3,0.511515
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,1080p,CMC,Off (paired),0,13,0.303020
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,1080p,CMC,On,0,13,18.315188
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,UHD,CIE 1994,Off,0,3,1.958201
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,UHD,CIE 1994,Off (paired),0,13,2.018729
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,UHD,CIE 1994,On,0,13,33.528000
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,UHD,CIE 2000,Off,0,3,1.984859
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,UHD,CIE 2000,Off (paired),0,13,1.887442
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,UHD,CIE 2000,On,0,13,64.675454
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,UHD,CMC,Off,0,3,1.522995
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,UHD,CMC,Off (paired),0,13,1.473742
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,UHD,CMC,On,0,13,54.286420
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,single,CIE 1994,Off,0,31,0.022809
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,single,CIE 1994,Off (paired),0,31,0.026037
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,single,CIE 1994,On,0,31,0.086071
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,single,CIE 2000,Off,0,31,0.022572
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,single,CIE 2000,Off (paired),0,31,0.024230
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,single,CIE 2000,On,0,31,0.129662
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,single,CMC,Off,0,31,0.024763
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,single,CMC,Off (paired),0,31,0.022955
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float32,single,CMC,On,0,31,0.101261
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,1080p,CIE 1994,Off,0,3,4.314072
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,1080p,CIE 1994,Off (paired),0,13,4.702845
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,1080p,CIE 1994,On,0,13,20.188026
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,1080p,CIE 2000,Off,0,3,6.935081
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,1080p,CIE 2000,Off (paired),0,13,6.541821
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,1080p,CIE 2000,On,0,13,25.049719
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,1080p,CMC,Off,0,3,5.227891
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,1080p,CMC,Off (paired),0,13,5.115853
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,1080p,CMC,On,0,13,23.239812
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,UHD,CIE 1994,Off,0,3,15.926050
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,UHD,CIE 1994,Off (paired),0,13,16.026803
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,UHD,CIE 1994,On,0,13,65.568132
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,UHD,CIE 2000,Off,0,3,24.626540
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,UHD,CIE 2000,Off (paired),0,13,24.486033
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,UHD,CIE 2000,On,0,13,89.102936
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,UHD,CMC,Off,0,3,18.469297
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,UHD,CMC,Off (paired),0,13,18.302544
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,UHD,CMC,On,0,13,66.003280
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,single,CIE 1994,Off,0,31,0.042007
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,single,CIE 1994,Off (paired),0,31,0.041674
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,single,CIE 1994,On,0,31,0.096796
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,single,CIE 2000,Off,0,31,0.050609
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,single,CIE 2000,Off (paired),0,31,0.049204
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,single,CIE 2000,On,0,31,0.149806
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,single,CMC,Off,0,31,0.045394
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,single,CMC,Off (paired),0,31,0.046120
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,jax-cuda,gpu:0,jit,float64,single,CMC,On,0,31,0.113646
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float32,1080p,CIE 1994,Off,0,3,379.987735
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float32,1080p,CIE 2000,Off,0,3,632.835625
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float32,1080p,CMC,Off,0,3,462.062314
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float32,UHD,CIE 1994,Off,0,3,1621.246653
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float32,UHD,CIE 2000,Off,0,3,2721.237790
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float32,UHD,CMC,Off,0,3,2030.961285
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float32,single,CIE 1994,Off,0,31,0.106846
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float32,single,CIE 2000,Off,0,31,0.149566
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float32,single,CMC,Off,0,31,0.117287
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float64,1080p,CIE 1994,Off,0,3,720.261632
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float64,1080p,CIE 2000,Off,0,3,1067.819979
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float64,1080p,CMC,Off,0,3,858.778019
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float64,UHD,CIE 1994,Off,0,3,3556.387014
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float64,UHD,CIE 2000,Off,0,3,5434.708949
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float64,UHD,CMC,Off,0,3,4445.318888
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float64,single,CIE 1994,Off,0,31,0.106122
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float64,single,CIE 2000,Off,0,31,0.145743
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,numpy,cpu,eager,float64,single,CMC,Off,0,31,0.119041
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,1080p,CIE 1994,Off,0,3,135.750556
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,1080p,CIE 1994,On,0,3,579.523868
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,1080p,CIE 2000,Off,0,3,283.803619
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,1080p,CIE 2000,On,0,3,1360.507964
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,1080p,CMC,Off,0,3,188.535917
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,1080p,CMC,On,0,3,999.935595
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,UHD,CIE 1994,Off,0,3,541.419257
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,UHD,CIE 1994,On,120,3,2195.439462
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,UHD,CIE 2000,Off,0,3,1137.264300
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,UHD,CIE 2000,On,120,3,5050.329574
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,UHD,CMC,Off,0,3,756.239006
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,UHD,CMC,On,120,3,3573.127280
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,single,CIE 1994,Off,0,31,0.013615
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,single,CIE 1994,On,0,31,0.068199
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,single,CIE 2000,Off,0,31,0.013700
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,single,CIE 2000,On,0,31,0.082442
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,single,CMC,Off,0,31,0.014235
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float32,single,CMC,On,0,31,0.076332
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,1080p,CIE 1994,Off,0,3,249.711539
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,1080p,CIE 1994,On,0,3,738.241290
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,1080p,CIE 2000,Off,0,3,407.706448
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,1080p,CIE 2000,On,0,3,1468.119208
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,1080p,CMC,Off,0,3,309.718356
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,1080p,CMC,On,0,3,1124.371592
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,UHD,CIE 1994,Off,0,3,1012.550866
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,UHD,CIE 1994,On,120,3,2696.473036
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,UHD,CIE 2000,Off,0,3,1645.683100
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,UHD,CIE 2000,On,120,3,5438.647049
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,UHD,CMC,Off,0,3,1260.190287
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,UHD,CMC,On,120,3,4140.951503
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,single,CIE 1994,Off,0,31,0.014472
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,single,CIE 1994,On,0,31,0.069266
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,single,CIE 2000,Off,0,31,0.014809
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,single,CIE 2000,On,0,31,0.084727
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,single,CMC,Off,0,31,0.014324
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,compiled,float64,single,CMC,On,0,31,0.078957
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,1080p,CIE 1994,Off,0,3,314.182821
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,1080p,CIE 1994,Off (paired),0,3,352.982985
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,1080p,CIE 1994,On,0,3,1864.835595
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,1080p,CIE 2000,Off,0,3,552.327006
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,1080p,CIE 2000,Off (paired),0,3,473.841773
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,1080p,CIE 2000,On,0,3,2362.719482
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,1080p,CMC,Off,0,3,377.354463
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,1080p,CMC,Off (paired),0,3,334.328129
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,1080p,CMC,On,0,3,1982.856830
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,UHD,CIE 1994,Off,0,3,1508.204955
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,UHD,CIE 1994,Off (paired),120,3,863.919107
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,UHD,CIE 1994,On,120,3,4326.594929
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,UHD,CIE 2000,Off,0,3,2674.248103
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,UHD,CIE 2000,Off (paired),120,3,1718.215767
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,UHD,CIE 2000,On,120,3,8266.080736
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,UHD,CMC,Off,0,3,1780.718995
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,UHD,CMC,Off (paired),120,3,1167.921565
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,UHD,CMC,On,120,3,7827.493802
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,single,CIE 1994,Off,0,31,0.891443
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,single,CIE 1994,Off (paired),0,31,0.900099
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,single,CIE 1994,On,0,31,3.208723
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,single,CIE 2000,Off,0,31,1.201999
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,single,CIE 2000,Off (paired),0,31,1.225374
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,single,CIE 2000,On,0,31,5.048092
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,single,CMC,Off,0,31,1.043782
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,single,CMC,Off (paired),0,31,1.069450
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float32,single,CMC,On,0,31,4.297227
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,1080p,CIE 1994,Off,0,3,724.118518
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,1080p,CIE 1994,Off (paired),0,3,754.337183
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,1080p,CIE 1994,On,0,3,1957.466685
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,1080p,CIE 2000,Off,0,3,1083.382657
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,1080p,CIE 2000,Off (paired),0,3,803.027676
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,1080p,CIE 2000,On,0,3,2962.650069
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,1080p,CMC,Off,0,3,765.851124
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,1080p,CMC,Off (paired),0,3,614.049340
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,1080p,CMC,On,0,3,2193.212214
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,UHD,CIE 1994,Off,0,3,5494.540290
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,UHD,CIE 1994,Off (paired),120,3,1679.293975
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,UHD,CIE 1994,On,120,3,5354.750314
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,UHD,CIE 2000,Off,0,3,8095.435044
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,UHD,CIE 2000,Off (paired),120,3,2823.533186
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,UHD,CIE 2000,On,120,3,9602.678267
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,UHD,CMC,Off,0,3,6763.315269
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,UHD,CMC,Off (paired),120,3,2100.861710
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,UHD,CMC,On,120,3,6798.254026
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,single,CIE 1994,Off,0,31,0.876699
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,single,CIE 1994,Off (paired),0,31,0.878316
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,single,CIE 1994,On,0,31,3.162941
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,single,CIE 2000,Off,0,31,1.185385
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,single,CIE 2000,Off (paired),0,31,1.175372
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,single,CIE 2000,On,0,31,4.979447
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,single,CMC,Off,0,31,1.032214
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,single,CMC,Off (paired),0,31,1.034767
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch,cpu,eager,float64,single,CMC,On,0,31,4.218833
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,1080p,CIE 1994,Off,0,7,5.347835
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,1080p,CIE 1994,Off (paired),0,3,5.356152
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,1080p,CIE 1994,On,0,7,40.849545
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,1080p,CIE 2000,Off,0,7,6.478190
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,1080p,CIE 2000,Off (paired),0,3,6.475406
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,1080p,CIE 2000,On,0,7,64.496640
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,1080p,CMC,Off,0,7,5.820517
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,1080p,CMC,Off (paired),0,3,5.805666
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,1080p,CMC,On,0,7,49.932321
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,UHD,CIE 1994,Off,0,5,39.417110
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,UHD,CIE 1994,Off (paired),120,3,32.673810
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,UHD,CIE 1994,On,120,5,125.273610
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,UHD,CIE 2000,Off,0,5,49.117315
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,UHD,CIE 2000,Off (paired),120,3,44.107717
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,UHD,CIE 2000,On,120,5,213.147199
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,UHD,CMC,Off,0,5,45.090685
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,UHD,CMC,Off (paired),120,3,38.442681
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,UHD,CMC,On,120,5,168.913067
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,single,CIE 1994,Off,0,31,1.866295
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,single,CIE 1994,Off (paired),0,31,1.880816
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,single,CIE 1994,On,0,31,6.025871
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,single,CIE 2000,Off,0,31,2.502933
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,single,CIE 2000,Off (paired),0,31,2.489497
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,single,CIE 2000,On,0,31,9.507061
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,single,CMC,Off,0,31,2.211304
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,single,CMC,Off (paired),0,31,2.170349
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float32,single,CMC,On,0,31,7.910726
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,1080p,CIE 1994,Off,0,7,16.101422
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,1080p,CIE 1994,Off (paired),0,3,16.110684
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,1080p,CIE 1994,On,0,7,50.928854
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,1080p,CIE 2000,Off,0,7,20.335349
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,1080p,CIE 2000,Off (paired),0,3,20.311561
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,1080p,CIE 2000,On,0,7,78.048066
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,1080p,CMC,Off,0,7,18.030912
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,1080p,CMC,Off (paired),0,3,18.027038
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,1080p,CMC,On,0,7,61.709486
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,UHD,CIE 1994,Off,0,5,91.961025
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,UHD,CIE 1994,Off (paired),120,3,42.995744
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,UHD,CIE 1994,On,120,5,135.848227
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,UHD,CIE 2000,Off,0,5,127.492763
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,UHD,CIE 2000,Off (paired),120,3,62.630222
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,UHD,CIE 2000,On,120,5,229.949435
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,UHD,CMC,Off,0,5,110.399272
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,UHD,CMC,Off (paired),120,3,51.322161
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,UHD,CMC,On,120,5,180.840001
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,single,CIE 1994,Off,0,31,1.829273
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,single,CIE 1994,Off (paired),0,31,1.877082
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,single,CIE 1994,On,0,31,5.876000
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,single,CIE 2000,Off,0,31,2.441347
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,single,CIE 2000,Off (paired),0,31,2.519242
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,single,CIE 2000,On,0,31,9.300043
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,single,CMC,Off,0,31,2.153105
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,single,CMC,Off (paired),0,31,2.187396
+Before speedups,36dfcfccb0625f8022b7533eb0378442f0fad19f,torch-cuda,cuda:0,eager,float64,single,CMC,On,0,31,7.857868
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float32,1080p,CIE 1994,Off,0,3,2.933389
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float32,1080p,CIE 2000,Off,0,3,4.851540
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float32,1080p,CMC,Off,0,3,3.602702
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float32,UHD,CIE 1994,Off,0,3,17.799625
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float32,UHD,CIE 2000,Off,0,3,31.844568
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float32,UHD,CMC,Off,0,3,23.461951
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float32,single,CIE 1994,Off,0,31,0.800972
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float32,single,CIE 2000,Off,0,31,1.443398
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float32,single,CMC,Off,0,31,1.073653
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float64,1080p,CIE 1994,Off,0,3,7.374033
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float64,1080p,CIE 2000,Off,0,3,12.489218
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float64,1080p,CMC,Off,0,3,9.345394
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float64,UHD,CIE 1994,Off,0,3,36.801388
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float64,UHD,CIE 2000,Off,0,3,77.898075
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float64,UHD,CMC,Off,0,3,54.818799
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float64,single,CIE 1994,Off,0,31,0.780904
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float64,single,CIE 2000,Off,0,31,1.409399
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,cupy,cuda:0,eager,float64,single,CMC,Off,0,31,1.042328
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,1080p,CIE 1994,Off,0,3,59.761573
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,1080p,CIE 1994,Off (paired),0,3,51.006212
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,1080p,CIE 1994,On,0,3,320.522791
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,1080p,CIE 2000,Off,0,3,130.551306
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,1080p,CIE 2000,Off (paired),0,3,94.944705
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,1080p,CIE 2000,On,0,3,791.340839
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,1080p,CMC,Off,0,3,67.865971
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,1080p,CMC,Off (paired),0,3,62.350731
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,1080p,CMC,On,0,3,543.823015
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,UHD,CIE 1994,Off,0,3,251.298024
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,UHD,CIE 1994,Off (paired),120,3,157.862960
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,UHD,CIE 1994,On,120,3,1062.313632
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,UHD,CIE 2000,Off,0,3,516.272172
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,UHD,CIE 2000,Off (paired),120,3,358.594701
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,UHD,CIE 2000,On,120,3,2498.665395
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,UHD,CMC,Off,0,3,338.760989
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,UHD,CMC,Off (paired),120,3,241.227700
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,UHD,CMC,On,120,3,1849.532607
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,single,CIE 1994,Off,0,31,1.250996
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,single,CIE 1994,Off (paired),0,31,1.220818
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,single,CIE 1994,On,0,31,23.447963
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,single,CIE 2000,Off,0,31,2.028970
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,single,CIE 2000,Off (paired),0,31,2.079590
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,single,CIE 2000,On,0,31,58.528119
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,single,CMC,Off,0,31,1.606382
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,single,CMC,Off (paired),0,31,1.658294
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float32,single,CMC,On,0,31,44.958846
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,1080p,CIE 1994,Off,0,3,125.363028
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,1080p,CIE 1994,Off (paired),0,3,136.601496
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,1080p,CIE 1994,On,0,3,399.747519
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,1080p,CIE 2000,Off,0,3,246.617982
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,1080p,CIE 2000,Off (paired),0,3,203.400935
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,1080p,CIE 2000,On,0,3,883.706778
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,1080p,CMC,Off,0,3,149.130242
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,1080p,CMC,Off (paired),0,3,133.905550
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,1080p,CMC,On,0,3,624.305067
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,UHD,CIE 1994,Off,0,3,639.604290
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,UHD,CIE 1994,Off (paired),120,3,293.141255
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,UHD,CIE 1994,On,120,3,1259.412258
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,UHD,CIE 2000,Off,0,3,1651.365623
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,UHD,CIE 2000,Off (paired),120,3,619.576705
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,UHD,CIE 2000,On,120,3,2826.861425
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,UHD,CMC,Off,0,3,931.226024
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,UHD,CMC,Off (paired),120,3,431.587503
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,UHD,CMC,On,120,3,2151.578279
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,single,CIE 1994,Off,0,31,1.251855
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,single,CIE 1994,Off (paired),0,31,1.273415
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,single,CIE 1994,On,0,31,23.198309
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,single,CIE 2000,Off,0,31,2.004678
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,single,CIE 2000,Off (paired),0,31,1.933265
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,single,CIE 2000,On,0,31,57.292752
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,single,CMC,Off,0,31,1.606670
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,single,CMC,Off (paired),0,31,1.664805
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,eager,float64,single,CMC,On,0,31,44.029361
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,1080p,CIE 1994,Off,0,3,1.736331
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,1080p,CIE 1994,Off (paired),0,3,1.854515
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,1080p,CIE 1994,On,0,3,179.552878
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,1080p,CIE 2000,Off,0,13,13.943258
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,1080p,CIE 2000,Off (paired),0,3,14.009706
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,1080p,CIE 2000,On,0,3,415.674003
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,1080p,CMC,Off,0,3,6.449860
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,1080p,CMC,Off (paired),0,3,6.469152
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,1080p,CMC,On,0,3,278.658705
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,UHD,CIE 1994,Off,0,3,6.289831
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,UHD,CIE 1994,Off (paired),0,3,6.382280
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,UHD,CIE 1994,On,0,3,720.958114
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,UHD,CIE 2000,Off,0,13,54.715029
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,UHD,CIE 2000,Off (paired),0,3,54.693651
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,UHD,CIE 2000,On,0,3,1685.253265
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,UHD,CMC,Off,0,3,24.878821
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,UHD,CMC,Off (paired),0,3,24.986805
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,UHD,CMC,On,0,3,1121.066705
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,single,CIE 1994,Off,0,31,0.003452
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,single,CIE 1994,Off (paired),0,31,0.003761
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,single,CIE 1994,On,0,31,0.010846
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,single,CIE 2000,Off,0,31,0.004475
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,single,CIE 2000,Off (paired),0,31,0.004977
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,single,CIE 2000,On,0,31,0.011672
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,single,CMC,Off,0,31,0.003545
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,single,CMC,Off (paired),0,31,0.003952
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float32,single,CMC,On,0,31,0.011734
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,1080p,CIE 1994,Off,0,3,4.061437
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,1080p,CIE 1994,Off (paired),0,3,4.248411
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,1080p,CIE 1994,On,0,3,219.409328
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,1080p,CIE 2000,Off,0,13,42.320626
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,1080p,CIE 2000,Off (paired),0,3,42.416500
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,1080p,CIE 2000,On,0,3,479.399901
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,1080p,CMC,Off,0,3,16.172255
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,1080p,CMC,Off (paired),0,3,16.089812
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,1080p,CMC,On,0,3,309.712262
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,UHD,CIE 1994,Off,0,3,15.937102
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,UHD,CIE 1994,Off (paired),0,3,17.829994
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,UHD,CIE 1994,On,0,3,846.272337
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,UHD,CIE 2000,Off,0,13,174.256329
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,UHD,CIE 2000,Off (paired),0,3,170.761150
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,UHD,CIE 2000,On,0,3,1958.696089
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,UHD,CMC,Off,0,3,63.475959
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,UHD,CMC,Off (paired),0,3,66.056801
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,UHD,CMC,On,0,3,1241.328872
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,single,CIE 1994,Off,0,31,0.004266
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,single,CIE 1994,Off (paired),0,31,0.003630
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,single,CIE 1994,On,0,31,0.010751
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,single,CIE 2000,Off,0,31,0.003594
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,single,CIE 2000,Off (paired),0,31,0.004913
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,single,CIE 2000,On,0,31,0.013710
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,single,CMC,Off,0,31,0.004125
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,single,CMC,Off (paired),0,31,0.003935
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax,cpu:0,jit,float64,single,CMC,On,0,31,0.012140
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,1080p,CIE 1994,Off,0,3,3.912599
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,1080p,CIE 1994,Off (paired),0,3,3.784683
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,1080p,CIE 1994,On,0,3,39.031858
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,1080p,CIE 2000,Off,0,3,6.749184
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,1080p,CIE 2000,Off (paired),0,3,6.801537
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,1080p,CIE 2000,On,0,3,89.513227
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,1080p,CMC,Off,0,3,4.988853
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,1080p,CMC,Off (paired),0,3,4.922376
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,1080p,CMC,On,0,3,71.029149
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,UHD,CIE 1994,Off,0,3,17.851177
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,UHD,CIE 1994,Off (paired),120,3,69.099097
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,UHD,CIE 1994,On,120,3,637.823708
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,UHD,CIE 2000,Off,0,3,30.623640
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,UHD,CIE 2000,Off (paired),120,3,118.523520
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,UHD,CIE 2000,On,120,3,1579.160458
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,UHD,CMC,Off,0,3,22.951653
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,UHD,CMC,Off (paired),120,3,89.846135
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,UHD,CMC,On,120,3,1233.380730
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,single,CIE 1994,Off,0,31,3.207752
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,single,CIE 1994,Off (paired),0,31,3.178304
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,single,CIE 1994,On,0,31,33.060980
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,single,CIE 2000,Off,0,31,6.119207
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,single,CIE 2000,Off (paired),0,31,6.063113
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,single,CIE 2000,On,0,31,81.797634
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,single,CMC,Off,0,31,4.455573
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,single,CMC,Off (paired),0,31,4.401335
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float32,single,CMC,On,0,31,63.200621
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,1080p,CIE 1994,Off,0,3,7.176022
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,1080p,CIE 1994,Off (paired),0,3,7.129586
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,1080p,CIE 1994,On,0,3,41.543957
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,1080p,CIE 2000,Off,0,3,12.108548
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,1080p,CIE 2000,Off (paired),0,3,12.134401
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,1080p,CIE 2000,On,0,3,94.880318
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,1080p,CMC,Off,0,3,9.054934
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,1080p,CMC,Off (paired),0,3,8.936855
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,1080p,CMC,On,0,3,73.617311
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,UHD,CIE 1994,Off,0,3,39.261684
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,UHD,CIE 1994,Off (paired),120,3,69.402251
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,UHD,CIE 1994,On,120,3,632.723165
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,UHD,CIE 2000,Off,0,3,76.178830
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,UHD,CIE 2000,Off (paired),120,3,119.989483
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,UHD,CIE 2000,On,120,3,1547.491745
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,UHD,CMC,Off,0,3,55.465951
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,UHD,CMC,Off (paired),120,3,91.132279
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,UHD,CMC,On,120,3,1231.555106
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,single,CIE 1994,Off,0,31,3.195012
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,single,CIE 1994,Off (paired),0,31,3.209758
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,single,CIE 1994,On,0,31,32.609591
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,single,CIE 2000,Off,0,31,6.083542
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,single,CIE 2000,Off (paired),0,31,6.107643
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,single,CIE 2000,On,0,31,81.729500
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,single,CMC,Off,0,31,4.400994
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,single,CMC,Off (paired),0,31,4.496414
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,eager,float64,single,CMC,On,0,31,62.164691
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,1080p,CIE 1994,Off,0,3,0.275623
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,1080p,CIE 1994,Off (paired),0,13,0.131648
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,1080p,CIE 1994,On,0,13,6.236620
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,1080p,CIE 2000,Off,0,3,0.318310
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,1080p,CIE 2000,Off (paired),0,13,0.183042
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,1080p,CIE 2000,On,0,13,14.902598
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,1080p,CMC,Off,0,3,0.196038
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,1080p,CMC,Off (paired),0,13,0.081735
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,1080p,CMC,On,0,13,9.802500
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,UHD,CIE 1994,Off,0,3,1.159138
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,UHD,CIE 1994,Off (paired),0,13,1.206830
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,UHD,CIE 1994,On,0,13,20.041136
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,UHD,CIE 2000,Off,0,3,1.186080
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,UHD,CIE 2000,Off (paired),0,13,1.209822
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,UHD,CIE 2000,On,0,13,54.394174
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,UHD,CMC,Off,0,3,0.681966
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,UHD,CMC,Off (paired),0,13,0.602000
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,UHD,CMC,On,0,13,33.528220
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,single,CIE 1994,Off,0,31,0.019569
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,single,CIE 1994,Off (paired),0,31,0.019298
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,single,CIE 1994,On,0,31,0.061579
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,single,CIE 2000,Off,0,31,0.021434
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,single,CIE 2000,Off (paired),0,31,0.021607
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,single,CIE 2000,On,0,31,0.105963
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,single,CMC,Off,0,31,0.020730
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,single,CMC,Off (paired),0,31,0.021122
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float32,single,CMC,On,0,31,0.077376
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,1080p,CIE 1994,Off,0,3,1.679200
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,1080p,CIE 1994,Off (paired),0,13,1.689124
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,1080p,CIE 1994,On,0,13,7.164715
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,1080p,CIE 2000,Off,0,3,4.442508
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,1080p,CIE 2000,Off (paired),0,13,4.465704
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,1080p,CIE 2000,On,0,13,19.500110
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,1080p,CMC,Off,0,3,2.314271
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,1080p,CMC,Off (paired),0,13,2.275288
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,1080p,CMC,On,0,13,14.298370
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,UHD,CIE 1994,Off,0,3,5.605403
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,UHD,CIE 1994,Off (paired),0,13,5.926162
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,UHD,CIE 1994,On,0,13,26.127549
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,UHD,CIE 2000,Off,0,3,15.490900
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,UHD,CIE 2000,Off (paired),0,13,15.759161
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,UHD,CIE 2000,On,0,13,70.742852
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,UHD,CMC,Off,0,3,8.205585
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,UHD,CMC,Off (paired),0,13,8.388639
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,UHD,CMC,On,0,13,41.950064
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,single,CIE 1994,Off,0,31,0.031719
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,single,CIE 1994,Off (paired),0,31,0.031300
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,single,CIE 1994,On,0,31,0.066700
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,single,CIE 2000,Off,0,31,0.042099
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,single,CIE 2000,Off (paired),0,31,0.041763
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,single,CIE 2000,On,0,31,0.120557
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,single,CMC,Off,0,31,0.034636
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,single,CMC,Off (paired),0,31,0.036845
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,jax-cuda,gpu:0,jit,float64,single,CMC,On,0,31,0.083630
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float32,1080p,CIE 1994,Off,0,3,47.703124
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float32,1080p,CIE 2000,Off,0,3,280.038813
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float32,1080p,CMC,Off,0,3,128.737808
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float32,UHD,CIE 1994,Off,0,3,180.736680
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float32,UHD,CIE 2000,Off,0,3,1133.188692
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float32,UHD,CMC,Off,0,3,526.313964
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float32,single,CIE 1994,Off,0,31,0.067141
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float32,single,CIE 2000,Off,0,31,0.107171
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float32,single,CMC,Off,0,31,0.084148
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float64,1080p,CIE 1994,Off,0,3,115.608662
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float64,1080p,CIE 2000,Off,0,3,497.370899
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float64,1080p,CMC,Off,0,3,251.410630
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float64,UHD,CIE 1994,Off,0,3,442.993314
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float64,UHD,CIE 2000,Off,0,3,1986.585009
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float64,UHD,CMC,Off,0,3,1005.120668
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float64,single,CIE 1994,Off,0,31,0.065644
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float64,single,CIE 2000,Off,0,31,0.103724
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,numpy,cpu,eager,float64,single,CMC,Off,0,31,0.081248
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,1080p,CIE 1994,Off,0,3,82.667463
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,1080p,CIE 1994,On,0,3,315.485006
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,1080p,CIE 2000,Off,0,3,259.715552
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,1080p,CIE 2000,On,0,3,1283.692892
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,1080p,CMC,Off,0,3,141.471488
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,1080p,CMC,On,0,3,485.165945
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,UHD,CIE 1994,Off,0,3,331.235792
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,UHD,CIE 1994,On,120,3,1266.625983
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,UHD,CIE 2000,Off,0,3,1038.844045
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,UHD,CIE 2000,On,120,3,4698.444972
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,UHD,CMC,Off,0,3,563.132832
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,UHD,CMC,On,120,3,1917.913605
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,single,CIE 1994,Off,0,31,0.012289
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,single,CIE 1994,On,0,31,0.066055
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,single,CIE 2000,Off,0,31,0.013472
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,single,CIE 2000,On,0,31,0.077805
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,single,CMC,Off,0,31,0.014063
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float32,single,CMC,On,0,31,0.070908
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,1080p,CIE 1994,Off,0,3,157.046602
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,1080p,CIE 1994,On,0,3,403.792168
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,1080p,CIE 2000,Off,0,3,355.052362
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,1080p,CIE 2000,On,0,3,1382.133260
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,1080p,CMC,Off,0,3,233.599697
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,1080p,CMC,On,0,3,645.468174
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,UHD,CIE 1994,Off,0,3,641.820578
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,UHD,CIE 1994,On,120,3,1692.952347
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,UHD,CIE 2000,Off,0,3,1433.044264
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,UHD,CIE 2000,On,120,3,5107.173713
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,UHD,CMC,Off,0,3,949.658990
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,UHD,CMC,On,120,3,2663.342502
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,single,CIE 1994,Off,0,31,0.013851
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,single,CIE 1994,On,0,31,0.077569
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,single,CIE 2000,Off,0,31,0.013515
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,single,CIE 2000,On,0,31,0.080081
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,single,CMC,Off,0,31,0.012687
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,compiled,float64,single,CMC,On,0,31,0.069382
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,1080p,CIE 1994,Off,0,3,82.203137
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,1080p,CIE 1994,Off (paired),0,3,83.689198
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,1080p,CIE 1994,On,0,3,850.238916
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,1080p,CIE 2000,Off,0,3,272.974131
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,1080p,CIE 2000,Off (paired),0,3,272.862114
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,1080p,CIE 2000,On,0,3,1925.918545
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,1080p,CMC,Off,0,3,153.310294
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,1080p,CMC,Off (paired),0,3,146.539003
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,1080p,CMC,On,0,3,1274.466650
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,UHD,CIE 1994,Off,0,3,323.973061
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,UHD,CIE 1994,Off (paired),120,3,287.588358
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,UHD,CIE 1994,On,120,3,1717.891325
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,UHD,CIE 2000,Off,0,3,1138.174870
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,UHD,CIE 2000,Off (paired),120,3,1115.559897
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,UHD,CIE 2000,On,120,3,5389.572650
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,UHD,CMC,Off,0,3,633.638275
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,UHD,CMC,Off (paired),120,3,598.415080
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,UHD,CMC,On,120,3,3856.189808
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,single,CIE 1994,Off,0,31,0.406882
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,single,CIE 1994,Off (paired),0,31,0.408675
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,single,CIE 1994,On,0,31,1.477369
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,single,CIE 2000,Off,0,31,0.813155
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,single,CIE 2000,Off (paired),0,31,0.791179
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,single,CIE 2000,On,0,31,3.294986
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,single,CMC,Off,0,31,0.559332
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,single,CMC,Off (paired),0,31,0.561192
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float32,single,CMC,On,0,31,2.544198
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,1080p,CIE 1994,Off,0,3,170.964096
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,1080p,CIE 1994,Off (paired),0,3,170.143598
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,1080p,CIE 1994,On,0,3,847.391113
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,1080p,CIE 2000,Off,0,3,447.627469
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,1080p,CIE 2000,Off (paired),0,3,420.261632
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,1080p,CIE 2000,On,0,3,2173.498606
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,1080p,CMC,Off,0,3,262.201406
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,1080p,CMC,Off (paired),0,3,237.406328
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,1080p,CMC,On,0,3,1430.838370
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,UHD,CIE 1994,Off,0,3,665.531528
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,UHD,CIE 1994,Off (paired),120,3,572.899413
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,UHD,CIE 1994,On,120,3,2127.184073
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,UHD,CIE 2000,Off,0,3,1771.068023
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,UHD,CIE 2000,Off (paired),120,3,1694.577170
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,UHD,CIE 2000,On,120,3,6027.683593
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,UHD,CMC,Off,0,3,1056.671911
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,UHD,CMC,Off (paired),120,3,973.001878
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,UHD,CMC,On,120,3,3658.967257
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,single,CIE 1994,Off,0,31,0.405563
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,single,CIE 1994,Off (paired),0,31,0.393431
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,single,CIE 1994,On,0,31,1.431736
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,single,CIE 2000,Off,0,31,0.798253
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,single,CIE 2000,Off (paired),0,31,0.770565
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,single,CIE 2000,On,0,31,3.257041
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,single,CMC,Off,0,31,0.537504
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,single,CMC,Off (paired),0,31,0.535941
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch,cpu,eager,float64,single,CMC,On,0,31,2.478031
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,1080p,CIE 1994,Off,0,7,2.541017
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,1080p,CIE 1994,Off (paired),0,3,2.576653
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,1080p,CIE 1994,On,0,7,18.352407
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,1080p,CIE 2000,Off,0,7,4.194250
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,1080p,CIE 2000,Off (paired),0,3,4.234007
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,1080p,CIE 2000,On,0,7,42.517364
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,1080p,CMC,Off,0,7,3.058466
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,1080p,CMC,Off (paired),0,3,3.015501
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,1080p,CMC,On,0,7,30.155858
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,UHD,CIE 1994,Off,0,5,17.232224
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,UHD,CIE 1994,Off (paired),120,3,15.229663
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,UHD,CIE 1994,On,120,5,57.181301
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,UHD,CIE 2000,Off,0,5,31.087271
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,UHD,CIE 2000,Off (paired),120,3,29.804943
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,UHD,CIE 2000,On,120,5,138.940287
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,UHD,CMC,Off,0,5,22.902655
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,UHD,CMC,Off (paired),120,3,21.061288
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,UHD,CMC,On,120,5,103.501837
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,single,CIE 1994,Off,0,31,0.844064
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,single,CIE 1994,Off (paired),0,31,0.828922
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,single,CIE 1994,On,0,31,2.712018
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,single,CIE 2000,Off,0,31,1.655500
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,single,CIE 2000,Off (paired),0,31,1.631371
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,single,CIE 2000,On,0,31,6.309315
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,single,CMC,Off,0,31,1.159789
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,single,CMC,Off (paired),0,31,1.135058
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float32,single,CMC,On,0,31,4.737805
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,1080p,CIE 1994,Off,0,7,7.078676
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,1080p,CIE 1994,Off (paired),0,3,7.104101
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,1080p,CIE 1994,On,0,7,22.409076
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,1080p,CIE 2000,Off,0,7,12.373961
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,1080p,CIE 2000,Off (paired),0,3,12.492498
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,1080p,CIE 2000,On,0,7,49.587851
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,1080p,CMC,Off,0,7,9.184591
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,1080p,CMC,Off (paired),0,3,9.119273
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,1080p,CMC,On,0,7,35.632106
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,UHD,CIE 1994,Off,0,5,37.038008
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,UHD,CIE 1994,Off (paired),120,3,15.674951
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,UHD,CIE 1994,On,120,5,58.436921
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,UHD,CIE 2000,Off,0,5,77.950617
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,UHD,CIE 2000,Off (paired),120,3,38.064734
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,UHD,CIE 2000,On,120,5,146.452018
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,UHD,CMC,Off,0,5,55.479455
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,UHD,CMC,Off (paired),120,3,24.117900
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,UHD,CMC,On,120,5,106.585524
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,single,CIE 1994,Off,0,31,0.831702
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,single,CIE 1994,Off (paired),0,31,0.828339
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,single,CIE 1994,On,0,31,2.643598
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,single,CIE 2000,Off,0,31,1.655622
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,single,CIE 2000,Off (paired),0,31,1.622911
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,single,CIE 2000,On,0,31,6.277049
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,single,CMC,Off,0,31,1.167676
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,single,CMC,Off (paired),0,31,1.154985
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,eager,float64,single,CMC,On,0,31,4.688346
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,1080p,CIE 1994,Off,0,7,4.972809
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,1080p,CIE 1994,On,0,7,26.654979
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,1080p,CIE 2000,Off,0,7,6.420560
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,1080p,CIE 2000,On,0,7,54.801624
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,1080p,CMC,Off,0,7,5.426467
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,1080p,CMC,On,0,7,38.848610
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,UHD,CIE 1994,Off,0,5,39.433359
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,UHD,CIE 1994,On,120,5,56.271935
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,UHD,CIE 2000,Off,0,5,54.078083
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,UHD,CIE 2000,On,120,5,134.913032
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,UHD,CMC,Off,0,5,45.180379
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,UHD,CMC,On,120,5,92.661074
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,single,CIE 1994,Off,0,31,0.276173
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,single,CIE 1994,On,0,31,0.640835
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,single,CIE 2000,Off,0,31,0.446987
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,single,CIE 2000,On,0,31,1.366064
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,single,CMC,Off,0,31,0.348640
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float32,single,CMC,On,0,31,0.980582
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,1080p,CIE 1994,Off,0,7,14.211605
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,1080p,CIE 1994,On,0,7,35.656089
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,1080p,CIE 2000,Off,0,7,19.656851
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,1080p,CIE 2000,On,0,7,71.837171
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,1080p,CMC,Off,0,7,16.185037
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,1080p,CMC,On,0,7,52.705956
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,UHD,CIE 1994,Off,0,5,89.725910
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,UHD,CIE 1994,On,120,5,71.871105
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,UHD,CIE 2000,Off,0,5,134.132929
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,UHD,CIE 2000,On,120,5,172.899585
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,UHD,CMC,Off,0,5,108.060934
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,UHD,CMC,On,120,5,120.703024
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,single,CIE 1994,Off,0,31,0.292587
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,single,CIE 1994,On,0,31,0.651712
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,single,CIE 2000,Off,0,31,0.487013
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,single,CIE 2000,On,0,31,1.500029
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,single,CMC,Off,0,31,0.368298
+After speedups,d45b2c880aecd754c2656577ccc607736bf5380b,torch-cuda,cuda:0,graph,float64,single,CMC,On,0,31,1.083498
