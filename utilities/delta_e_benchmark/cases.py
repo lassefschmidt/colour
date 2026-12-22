@@ -142,7 +142,7 @@ def cases() -> list[AuditCase]:
         )
     result.extend(
         AuditCase(
-            f"cmc_lightness_{lightness:g}",
+            f"cmc_lightness_{lightness:.9g}",
             "cmc_boundary",
             (lightness, 20.0, 10.0),
             (50.0, 21.0, 11.0),

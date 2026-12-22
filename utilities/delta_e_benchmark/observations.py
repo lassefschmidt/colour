@@ -81,6 +81,12 @@ def gradient_status(  # noqa: PLR0911 - each return names a distinct outcome
     if actual is None:
         return "no_autodiff_backend", None
     numerical = float(observation["numerical_derivative"])
+    # Underflow can round a valid partial to zero, never to NaN.
+    info = np.finfo(dtype)
+    if abs(numerical) > float(info.max):
+        return "reference_above_dtype_range", None
+    if not finite(actual):
+        return "nonfinite_backward_at_smooth_stencil", None
     if numerical == 0 and Decimal(observation["numerical_derivative"]) != 0:
         return "reference_below_float64_range", None
     info = np.finfo(dtype)
@@ -92,10 +98,6 @@ def gradient_status(  # noqa: PLR0911 - each return names a distinct outcome
         return "backend_flushes_subnormal_derivative", None
     if numerical != 0 and abs(numerical) < float(info.tiny) * float(info.eps):
         return "reference_below_dtype_range", None
-    if abs(numerical) > float(info.max):
-        return "reference_above_dtype_range", None
-    if not finite(actual):
-        return "nonfinite_backward_at_smooth_stencil", None
     if abs(float(actual) - numerical) <= roundoff_bound and float(actual) != numerical:
         return "within_recorded_roundoff_bound", abs(float(actual) - numerical)
     if numerical == 0:
