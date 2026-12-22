@@ -399,6 +399,16 @@
           >
           · <a id="csv" download="runtime.csv">Download timings (CSV)</a>
         </p>
+        <p>
+          <strong>After speedups · CMC follow-up</strong><br />
+          Compiled PyTorch on CPU, 1080p float64 with gradients, took 645.47 ms
+          on #4 and 796.65 ms on
+          <a
+            href="https://github.com/lassefschmidt/colour/commit/250f1bff6613c7b01ca1dbb6eab4eef780d3bb86"
+            >250f1bff6</a
+          >
+          (+23.4%). The chart and CSV retain the original #4 timings.
+        </p>
       </footer>
     </main>
     <aside id="tip" role="tooltip" hidden>
@@ -517,6 +527,15 @@
               : b === 9
                 ? "Replay includes device copies and excludes setup."
                 : "Gradients unavailable for this backend.";
+          if (
+            b === 4 &&
+            rec.commit.startsWith("d45b2c880") &&
+            panel.work === "1080p" &&
+            panel.precision === "float64"
+          ) {
+            $("#tip small").textContent =
+              "CMC with gradients took 796.65 ms (+23.4%) on 250f1bff6. Both timings exclude compilation.";
+          }
           $("#tip small").hidden = b !== 4 && b !== 9 && !!pair[1];
           tip.hidden = false;
         }

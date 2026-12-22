@@ -6,6 +6,9 @@ All 6,900 defined partials passed at singularities and all 4,908 undefined
 partials returned NaN. See `Gradient accuracy after review`_ for counts and
 `NumPy UHD comparison with develop`_ for the new CIE94 and CMC timings.
 
+Compiled PyTorch took 23.4% longer on one CPU workload.
+`Compiled CMC after review`_ gives the timings for both revisions.
+
 Original timing revisions
 -------------------------
 
@@ -108,6 +111,34 @@ To repeat, set ``PYTHONPATH`` to the benchmark checkout and run
 revision's checkout. Use ``--profile`` on the PR revisions to time the two
 helpers. Keep OpenMP and OpenBLAS at one thread and use the same CPU
 affinity across runs.
+
+Compiled CMC after review
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+On 22 December 2026 we repeated all 432 measurements for **After speedups**
+using the `review fixes at 250f1bff6`_. Only one change of at least 10%
+persisted in direct comparisons with #4. **Compiled PyTorch on CPU took
+23.4% longer** to compute CMC distances and both Lab gradients for a
+1080p float64 frame. The figures and CSV retain the original #4 measurements.
+
+===================================  ===========  ===========  ==========
+Median time per frame                #4           250f1bff6    Change
+===================================  ===========  ===========  ==========
+Full benchmark, three calls          645.47 ms    796.65 ms    +23.42%
+Nine calls, #4 first                 644.82 ms    800.09 ms    +24.08%
+Nine calls, updated revision first   633.89 ms    775.57 ms    +22.35%
+===================================  ===========  ===========  ==========
+
+These timings exclude compilation. The follow-up rounds used the same
+seeded inputs and one CPU thread. To check this case, run the following
+command in each revision's checkout with the benchmark branch on
+``PYTHONPATH``. The worker reports seconds. Use the row with gradients on.
+
+.. code-block:: bash
+
+    export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+    export COLOUR_SCIENCE__DEFAULT_FLOAT_DTYPE=float64
+    python -m utilities.delta_e_benchmark.pytorch_cpu --method CMC --workload 1080p
 
 Reproduce the timings
 ---------------------

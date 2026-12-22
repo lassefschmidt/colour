@@ -65,6 +65,11 @@ such as ``compiled(target, prediction).mean()``. Warm up the exact gradient
 mode you plan to measure. A new dtype, tensor rank or gradient requirement
 can trigger another compilation even with dynamic shapes.
 
+For CMC with gradients on a 1080p float64 frame, the compiled CPU call
+took 796.65 ms on ``250f1bff6``, up from 645.47 ms on ``d45b2c880``.
+The `follow-up measurements <runtime.rst#compiled-cmc-after-review>`_
+confirmed the slowdown in both revision orders.
+
 **Why the wrapper matters.** PyTorch's compiler front end can stop at
 Colour's method lookup and optional imports. Resolving the method first
 and using ``nonstrict_trace`` lets the compiler trace the tensor operations.
