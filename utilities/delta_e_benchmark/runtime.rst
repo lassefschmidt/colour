@@ -1,8 +1,13 @@
 Delta E runtime and gradient accuracy
 =====================================
 
-Published gradient fix
-----------------------
+The updated gradient audit covers 136 named pairs on CPU and CUDA.
+All 6,900 defined partials passed at singularities and all 4,908 undefined
+partials returned NaN. See `Gradient accuracy after review`_ for counts and
+`NumPy UHD comparison with develop`_ for the new CIE94 and CMC timings.
+
+Original timing revisions
+-------------------------
 
 The `feature branch at d45b2c880 <https://github.com/lassefschmidt/colour/commit/d45b2c880aecd754c2656577ccc607736bf5380b>`_
 improves gradients for CIE94, CIEDE2000 and CMC. It passed **3,882 of 3,882**
@@ -47,13 +52,12 @@ Key   Label               Revision     What the revision represents
 #4    After speedups      d45b2c880    Feature commit 7, all optimizations
 ====  ==================  ===========  =========================================
 
-Why the results still apply
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+History of the original timings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-We consolidated 24 feature commits into seven. **We reused the existing
-timings and gradient checks without rerunning either.** At both comparison
-points the old and new commits have identical Git trees. This verifies
-every tracked file, path and file mode across the repository.
+When we consolidated 24 feature commits into seven, we kept the original
+timings and gradient checks for #3 and #4. The old and new commits have
+identical Git trees at both comparison points.
 
 * **Before speedups** moved from ``0a4531d5c`` to ``36dfcfccb``.
   Both have tree ``9a234f5733e653fa40e38464c1d5caa4d068feec``.
@@ -65,8 +69,45 @@ The measured baseline (``7d07ef794``) differs from #3 only in test
 configuration and a docstring. Its entire ``colour/difference`` directory
 is identical. The measured optimized revision (``e07d903b6``) has the
 same complete tree as #4. The figures, CSV and runner now use the
-consolidated commit IDs. The benchmark branch adds one commit containing
-only the benchmark files.
+consolidated commit IDs. The later gradient audit uses the updated PR code.
+
+NumPy UHD comparison with develop
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The original CSV includes develop as revision #2. For float32 UHD, #2
+and #4 took 195.22 and 180.74 ms for CIE94, and 531.27 and 526.31 ms
+for CMC. The headline speedups compare #3 and #4.
+
+The following separate check uses the develop revision and PR revision
+from the review, followed by the updated PR. Each cell gives two medians
+in milliseconds from five calls each. The second pass reversed the order
+of revisions. The direct public functions received full, seeded float32
+UHD arrays with Array API dispatch and caching disabled.
+
+=========  ==================  ==================
+Revision   CIE94               CMC
+=========  ==================  ==================
+fd4f08c8e  250.78 / 226.68     626.01 / 573.58
+923742e8f  191.99 / 188.58     541.01 / 521.14
+250f1bff6  196.82 / 192.42     549.87 / 540.08
+=========  ==================  ==================
+
+Both PR revisions ran faster than develop in these two passes. The
+updated PR took 2–3% longer for CIE94 and 2–4% longer for CMC than the
+reviewed revision on this machine.
+
+In two separate profiled runs on 250f1bff6, the median combined share
+of ``_directions`` and ``_hue_cross_sign`` was 24.0% / 26.2% for CIE94
+and 8.7% / 8.7% for CMC. The helpers also identify neutral colours and
+collinear hues. Time in these functions includes necessary work. These
+measurements use Python 3.14.7 and NumPy 2.5.5 on one logical CPU of the
+same i9-14900K. Cache sizes and CPU sharing can affect relative timings.
+
+To repeat, set ``PYTHONPATH`` to the benchmark checkout and run
+``python -m utilities.delta_e_benchmark.hue_orientation`` from each
+revision's checkout. Use ``--profile`` on the PR revisions to time the two
+helpers. Keep OpenMP and OpenBLAS at one thread and use the same CPU
+affinity across runs.
 
 Reproduce the timings
 ---------------------
@@ -123,36 +164,58 @@ and 10,000 pairs, run ``python -m utilities.delta_e_benchmark.small_batches
 --backend torch``. Use ``torch-cuda``, ``jax --mode jit`` or
 ``jax-cuda --mode jit`` for the other devices. Memory is measured on PyTorch.
 
-Gradient accuracy
------------------
+Gradient accuracy after review
+------------------------------
 
-The audit compares first derivatives with an independent mpmath calculation.
-It checks all six Lab coordinates and three combined directions at three
-shrinking step sizes. Different one-sided slopes identify points where the
-derivative is undefined. A smooth evaluation fails if any direction misses
-the tolerance of 0.05% plus allowances for rounding and subnormal flushing.
+The `review fixes at 250f1bff6 <https://github.com/lassefschmidt/colour/commit/250f1bff6613c7b01ca1dbb6eab4eef780d3bb86>`_
+were measured separately from the four timing revisions above. The new
+audit checks individual Lab partials even when the full gradient is
+undefined. The original report skipped the whole pair in that case.
 
-The table counts failures or NaNs once per pair, method, precision and
-autodiff configuration. The last two rows count undefined gradients.
+The independent mpmath calculation checks six coordinates and three
+combined directions at three shrinking step sizes. A smooth pair fails
+if a direction exceeds the relative tolerance of 0.05% plus allowances
+for rounding and backend subnormal flushing. The smooth rows count
+each pair, method, precision and autodiff configuration once.
 
 ==========================================================  ===========  =======  =========
-Check                                                       Evaluations  #2       #4
+Check                                                       Evaluations  #2       250f1bff6
 ==========================================================  ===========  =======  =========
-Distance outside reference tolerance                              4,338       84          0
-Smooth distance gradient fails a numerical check                  3,882    1,456          0
-Smooth distance gradient contains a NaN                           3,882      698          0
-Smooth squared-distance gradient fails a numerical check          4,134    1,708          0
-Smooth hue gradient fails a numerical check                       3,786    1,429          0
-Distance gradient contains a NaN at an exact match                  252      252          0
-Distance gradient contains a NaN at another singularity             204      144        204
-Hue gradient contains a NaN at a singularity                        552      164        552
+Distance outside reference tolerance                              4,446       84          0
+Distance gradient contains NaN at a smooth input                  3,966      698          0
+Smooth distance gradient fails a numerical check                  3,966    1,456          0
+Smooth squared-distance gradient fails a numerical check          4,218    1,708          0
+Smooth hue gradient fails a numerical check                       3,834    1,429          0
+Nonzero or nonfinite distance gradient at a match                   252      252          0
+Smooth partial fails at a singularity                             6,900      891          0
+Undefined partial lacks NaN at a singularity                      4,908    3,236          0
 ==========================================================  ===========  =======  =========
 
-At identical finite Lab inputs, distance has a cusp. The feature branch
-returns a zero gradient by convention, matching the first derivative of
-the squared distance. At other singularities it deliberately returns NaN
-for the six components of an undefined gradient. These checks cover first
-derivatives only.
+The last two rows count individual coordinates across the scalar,
+squared scalar, diagnostic components and CIEDE2000 intermediates at
+singularities. At an exact match the scalar distance has a cusp and the
+chosen first-order Lab gradient is zero. That convention is checked
+separately. A coupled directional derivative at a singularity need not
+equal the sum of its coordinate partials, so these directions remain
+diagnostic there.
+
+For example, with CIEDE2000 inputs (50, 0, 10) and (55, 0, -20), the
+first ``a*`` crosses a hue jump. Its partial is NaN. Varying the first ``b*``
+keeps the hues opposite and gives a partial of 0.8019034791. The
+corresponding second ``b*`` partial is -0.5438215759. The updated audit
+fails if either finite partial is discarded or the jump is unmarked.
+
+Compared with the audit of ``923742e8f`` on the original 133 pairs,
+6,276 gradient entries changed from NaN to a finite value. Of these,
+756 were distance partials, 756 were squared-distance partials and 4,764
+were diagnostic partials. Every previously finite entry stayed finite.
+The comparison uses identical input values and counts each backend,
+mode and precision once, without duplicating results across baselines.
+
+Three additional pairs cover opposite hues on the other axis, a mean hue
+of zero and two hues aligned on the positive ``b*`` axis. At the red
+wrap the rotation term can create tiny persistent gaps between one-sided
+slopes. Two finer steps separate these gaps from truncation error.
 
 Reproduce the gradient checks
 -----------------------------
@@ -166,16 +229,17 @@ Start with four CPU cases. Each audit needs a new, empty output directory.
         --baselines develop --categories ordinary near_match --forward-size 0
     python -m utilities.delta_e_benchmark.report ../delta-e-quick
 
-For the published checks, allow about 3 GiB for output. The audit imports
+The full run requires mpmath and about 3 GiB for output. The audit imports
 the current implementation and reads the two historical formulas from Git
-at ``4e0015060`` and ``ac50a2548``. It covers 133 named pairs, ordinary
+at ``4e0015060`` and ``ac50a2548``. It covers 136 named pairs, ordinary
 seeded pairs and exactly opposite hues. JAX runs eagerly and under JIT.
 For CPU only, omit ``jax-cuda`` and ``torch-cuda`` in all three commands
 that specify backends.
 
 .. code-block:: bash
 
-    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+    export JAX_ENABLE_X64=True XLA_PYTHON_CLIENT_PREALLOCATE=false
     python -m utilities.delta_e_benchmark.audit \
         --output ../delta-e-full --attributes --jit \
         --backends numpy jax jax-cuda torch torch-cuda
@@ -189,15 +253,17 @@ that specify backends.
 corrected formulas differ from historical outputs. Inspect ``summary.txt``
 before interpreting a nonzero result. The recorded run had 27,306 seeded
 differences at exactly opposite hues and 40 scalar differences across both
-baselines. It had zero reference, smooth-gradient and exact-match failures.
-Status 2 indicates a backend error. The report command summarizes the
-observations for one baseline at a time, defaulting to #2.
+baselines. It had zero reference, smooth-gradient, singular-coordinate and
+exact-match failures. Status 2 indicates a backend error.
+The report command summarizes the observations for one baseline at a time,
+defaulting to #2.
 
 Use ``gradients.csv`` for directional derivatives, ``observations.jsonl`` for
 the inputs and reference calculations, and ``metadata.json`` for the Git
 revisions, source hashes and device settings. All 72 trainable CMC weight
-checks and 42 numerical fingerprints passed. Exact fingerprints can vary
-with library versions and hardware.
+checks passed. The 42 fingerprints include the additional pairs and the
+updated singular partials. A repeat run matched all 42. Exact fingerprints
+can vary with library versions and hardware.
 
 Measurement environment
 -----------------------
@@ -206,6 +272,7 @@ The recorded runs used Linux, an Intel Core i9-14900K and a shared
 NVIDIA RTX 5000 Ada. Python was 3.14.10 with NumPy 2.5.5, mpmath 1.4.1,
 array-api-compat 1.16.0, array-api-extra 0.12.0, JAX/jaxlib 0.12.1,
 PyTorch 2.15.0+cu132 and CuPy 14.2.0. JAX had 64-bit support enabled.
-We pinned JAX to eight physical performance cores and other workers to
-one performance core. The runner sets OpenMP and OpenBLAS to one thread.
+The original timing runs used eight performance cores for JAX and one
+for other workers. The full gradient audit used eight performance cores.
+The runner sets OpenMP and OpenBLAS to one thread.
 CPU affinity and GPU sharing can affect the timings.
