@@ -308,6 +308,13 @@ def cases() -> list[AuditCase]:
                 ("float64",) if dtype is np.float64 else ("float32", "float64"),
             )
         )
+    result.extend(
+        [
+            AuditCase("opposite_a", "axis_hue", (50.0, 10.0, 0.0), (55.0, -20.0, 0.0)),
+            AuditCase("red_axis", "axis_hue", (50.0, 10.0, 0.0), (55.0, 20.0, 0.0)),
+            AuditCase("same_b", "axis_hue", (50.0, 0.0, 10.0), (55.0, 0.0, 20.0)),
+        ]
+    )
     return result
 
 

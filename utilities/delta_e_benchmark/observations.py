@@ -16,6 +16,14 @@ if TYPE_CHECKING:
     from .cases import AuditCase
 
 
+UNDEFINED = {"jump_or_unbounded_slope", "unequal_one_sided_limits"}
+SLOPE_FAILURES = {
+    "nonfinite_backward_at_smooth_stencil",
+    "nonzero_backward_at_stationary_limit",
+    "gradient_mismatch",
+}
+
+
 def finite(value: Any) -> bool:
     """Return whether a recorded scalar has a finite value."""
     return value is not None and math.isfinite(float(value))
@@ -58,27 +66,30 @@ def gradient_status(  # noqa: PLR0911 - each return names a distinct outcome
     observation: dict,
     actual: float | None,
     dtype: str,
-    quantity_undefined: bool,
     roundoff_bound: float = 0,
+    *,
+    preserves_subnormals: bool = True,
 ) -> tuple[str, float | None]:
     """Compare a backward derivative with the independent one-sided slopes."""
     classification = observation["classification"]
-    if classification in ("jump_or_unbounded_slope", "unequal_one_sided_limits"):
+    if classification in UNDEFINED:
         if actual is None:
             return "undefined_reference", None
         return (
-            "finite_backward_at_undefined_quantity"
-            if finite(actual)
-            else "undefined_backward"
+            "undefined_backward" if math.isnan(actual) else "missing_undefined_marker"
         ), None
     if actual is None:
         return "no_autodiff_backend", None
-    if quantity_undefined and not finite(actual):
-        return "undefined_quantity_nonfinite_backward", None
     numerical = float(observation["numerical_derivative"])
     if numerical == 0 and Decimal(observation["numerical_derivative"]) != 0:
         return "reference_below_float64_range", None
     info = np.finfo(dtype)
+    if (
+        not preserves_subnormals
+        and actual == 0
+        and 0 < abs(numerical) < float(info.tiny)
+    ):
+        return "backend_flushes_subnormal_derivative", None
     if numerical != 0 and abs(numerical) < float(info.tiny) * float(info.eps):
         return "reference_below_dtype_range", None
     if abs(numerical) > float(info.max):
@@ -102,10 +113,15 @@ def projection_roundoff(
 ) -> float:
     """Estimate the rounding error when projecting a gradient onto a direction."""
     coordinate = observations[:6]
-    if any(item["numerical_derivative"] is None for item in coordinate):
+    # A missing partial in a different coordinate cannot affect the
+    # rounding error of a finite partial (including a subnormal one).
+    if any(
+        item["numerical_derivative"] is None and weight != 0
+        for item, weight in zip(coordinate, direction, strict=True)
+    ):
         return 0.0
     coefficients = np.array(
-        [float(item["numerical_derivative"]) for item in coordinate]
+        [float(item["numerical_derivative"] or 0) for item in coordinate]
     )
     if not np.all(np.isfinite(coefficients)):
         return 0.0
@@ -193,9 +209,7 @@ def record_observation(
     if abs(float(reference["values"][name])) > float(np.finfo(dtype).max):
         counts["quantity_value_above_dtype_range"] += 1
     quantity_undefined = any(
-        item["classification"]
-        in ("unequal_one_sided_limits", "jump_or_unbounded_slope")
-        for item in reference["quantities"][name]
+        item["classification"] in UNDEFINED for item in reference["quantities"][name]
     )
     for axis, observation in enumerate(reference["quantities"][name]):
         direction = np.asarray(observation["direction"], dtype=float)
@@ -203,31 +217,24 @@ def record_observation(
         actual = project(candidate_gradient, direction)
         bound = projection_roundoff(reference["quantities"][name], direction, dtype)
         status, error = gradient_status(
-            observation, actual, dtype, quantity_undefined, bound
+            observation, actual, dtype, bound, preserves_subnormals=preserves_subnormals
         )
+        if quantity_undefined and axis >= 6 and actual is not None:
+            # At a singularity a coupled directional derivative need not
+            # equal the projection of the six coordinate derivatives.
+            status, error = "coupled_direction_at_singularity", None
         if (
             name == "dE_squared"
             and not exact
             and actual is not None
             and not finite(actual)
             and any(
-                item["classification"]
-                in ("unequal_one_sided_limits", "jump_or_unbounded_slope")
+                item["classification"] in UNDEFINED
                 for item in reference["quantities"]["dE"]
             )
             and not quantity_undefined
         ):
             status = "composition_through_undefined_distance"
-        if (
-            actual is not None
-            and float(actual) == 0
-            and observation["numerical_derivative"] is not None
-            and not preserves_subnormals
-            and 0
-            < abs(float(observation["numerical_derivative"]))
-            < float(np.finfo(dtype).tiny)
-        ):
-            status = "backend_flushes_subnormal_derivative"
         if distance and exact and actual is not None:
             if actual != 0:
                 status, error = "exact_match_gradient_failure", None
@@ -252,11 +259,21 @@ def record_observation(
                 smallest = float(np.finfo(dtype).tiny) * float(np.finfo(dtype).eps)
                 if not finite(actual) or abs(actual) > smallest:
                     status = "gradient_mismatch"
-        bad_slope = status in (
-            "nonfinite_backward_at_smooth_stencil",
-            "nonzero_backward_at_stationary_limit",
-            "gradient_mismatch",
-        )
+        bad_slope = status in SLOPE_FAILURES
+        if (
+            quantity_undefined
+            and axis < 6
+            and actual is not None
+            and not (distance and exact)
+        ):
+            if observation["classification"] in UNDEFINED:
+                counts["undefined_partial_checks"] += 1
+                counts["undefined_partial_failures"] += int(
+                    status != "undefined_backward"
+                )
+            else:
+                counts["smooth_partial_checks"] += 1
+                counts["smooth_partial_failures"] += int(bad_slope)
         if neighbour and (bad_slope or status == "unresolved_neighbour_reference"):
             counts["near_match_failures"] += 1
         if distance and not quantity_undefined and bad_slope:

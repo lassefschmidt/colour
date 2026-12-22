@@ -182,6 +182,13 @@ def observe(
             (first[1] == second[1]) != (first[2] == second[2])
         ):
             last_exponent = max(36, 2 * magnitude_exponent(inputs) + 18)
+        # At a mean hue of zero the rotation takes different values on
+        # the two sides. A small chroma change can hide the slope gap
+        # beneath the usual relative threshold. Resolve it at two finer steps.
+        _, a1, b1, _, a2, b2 = inputs
+        red_wrap = method == "CIE2000" and a1 > 0 and a2 > 0 and a1 * b2 == -a2 * b1
+        if red_wrap:
+            last_exponent = max(last_exponent, 48)
         relative_exponents = (8, (8 + last_exponent) // 2, last_exponent)
         for axis, (label, direction) in enumerate(directions):
             if axis < 6:
@@ -239,13 +246,19 @@ def observe(
                     magnitude / previous if previous else (mp.inf if magnitude else 1)
                 )
                 gap = abs(left - right)
+                previous_gap = abs(mp.mpf(seq[-2]["left"]) - mp.mpf(seq[-2]["right"]))
+                persistent_gap = (
+                    red_wrap
+                    and gap > magnitude * mp.mpf("1e-22")
+                    and gap >= previous_gap / 2
+                )
                 if magnitude == 0 or (
                     growth < mp.mpf(".1") and abs(central) < magnitude * mp.mpf("1e-4")
                 ):
                     status, derivative = "stationary_limit", mp.mpf(0)
                 elif growth > 2:
                     status, derivative = "jump_or_unbounded_slope", None
-                elif gap > magnitude * mp.mpf("1e-4"):
+                elif persistent_gap or gap > magnitude * mp.mpf("1e-4"):
                     status, derivative = "unequal_one_sided_limits", None
                 else:
                     status, derivative = "converged_smooth_stencil", central

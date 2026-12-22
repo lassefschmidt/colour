@@ -453,6 +453,10 @@ def run(args: argparse.Namespace) -> int:
     component_failures = sum(
         row["smooth_component_gradient_failures"] for row in counters.values()
     )
+    partial_failures = sum(
+        row["smooth_partial_failures"] + row["undefined_partial_failures"]
+        for row in counters.values()
+    )
     lines = [
         "Local Colour numerical audit",
         "",
@@ -467,6 +471,7 @@ def run(args: argparse.Namespace) -> int:
         f"Smooth distance gradient failures (direction, baseline): {smooth_failures}",
         f"Smooth hue gradient failures (direction, baseline): {hue_failures}",
         f"Other smooth gradient failures (direction, baseline): {component_failures}",
+        f"Coordinate failures at singularities (partial, baseline): {partial_failures}",
         f"Backend execution errors: {len(summary['errors'])}",
         "",
         "Gradient observations (counts are per axis and baseline):",
@@ -479,8 +484,8 @@ def run(args: argparse.Namespace) -> int:
         "",
         "See gradients.csv for slopes, backward derivatives and forward values.",
         "See observations.jsonl for quantized inputs and reference precision.",
-        "Exit status checks forwards, gradients of all smooth outputs, exact",
-        "matches and the forward values and gradients of their named neighbours.",
+        "Exit status checks forwards, smooth gradients, individual partials at",
+        "singularities, exact matches and their named neighbours.",
     ]
     (output / "summary.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:14]), flush=True)  # noqa: T201
@@ -497,6 +502,7 @@ def run(args: argparse.Namespace) -> int:
             or smooth_failures
             or hue_failures
             or component_failures
+            or partial_failures
         )
     )
 
