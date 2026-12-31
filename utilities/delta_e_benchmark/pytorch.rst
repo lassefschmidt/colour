@@ -110,6 +110,14 @@ Use ``make_graphed_callables`` when gradients should flow through the
 prediction into your model. Capture once before the training loop. The
 example uses a fixed reference and a prediction that requires gradients.
 
+**Neutral predictions.** With a fixed neutral target and a chromatic
+prediction, all three components of the CIEDE2000 prediction gradient
+are finite. If the prediction is exactly neutral (``a* = b* = 0``) and the
+target is chromatic, the ``L*`` derivative remains finite, but the ``a*``
+and ``b*`` derivatives are undefined. The resulting ``NaN`` values can
+propagate to model parameters during backpropagation. Squaring the
+distance does not generally remove this singularity.
+
 .. code-block:: python
 
     import torch
