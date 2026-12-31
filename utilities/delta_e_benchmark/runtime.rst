@@ -1,13 +1,74 @@
 Delta E runtime and gradient accuracy
 =====================================
 
-The updated gradient audit covers 136 named pairs on CPU and CUDA.
-All 6,900 defined partials passed at singularities and all 4,908 undefined
-partials returned NaN. See `Gradient accuracy after review`_ for counts and
-`NumPy UHD comparison with develop`_ for the new CIE94 and CMC timings.
+Module consolidation
+--------------------
 
-Compiled PyTorch took 23.4% longer on one CPU workload.
-`Compiled CMC after review`_ gives the timings for both revisions.
+The `consolidated implementation at 644861ad5 <https://github.com/lassefschmidt/colour/commit/644861ad5db31cbe518b21a6f88f077e5e0d2cca>`_
+keeps each formula and its analytical derivatives in ``delta_e.py``.
+The private ``_delta_e_evaluation.py`` handles backend dispatch, batching,
+precision and automatic differentiation. The comparison uses the
+`previous PR revision at 250f1bff6`_ as its baseline.
+
+**Gradients.** All 3,966 smooth distance gradients passed the numerical
+check. At singularities, all 6,900 defined partials passed and all 4,908
+undefined partials returned NaN. The two revisions produced byte-identical
+``observations.jsonl``, ``gradients.csv`` and ``forward.csv`` files. Counting
+each observation once across the two historical baselines gives 38,038
+values and 195,624 Lab partials, including undefined entries.
+See `Gradient accuracy after review`_ for the other checks.
+
+**Runtime.** On 31 December 2026 we repeated all 432 measurements from
+22 December on the same machine. Across the image cases, the geometric
+mean time increased **0.16% for distances** and **0.15% with gradients**.
+The table compares the consolidated code with the previous PR revision.
+
+=================  ===================  =====  ==============
+Workload           Gradients            Cases  Time change
+=================  ===================  =====  ==============
+1080p and UHD      Off                    120          +0.16%
+1080p and UHD      On                      96          +0.15%
+1080p and UHD      Off (paired)            72          -1.71%
+Single Lab pair    Off                     60          +0.92%
+Single Lab pair    On                      48          +0.34%
+Single Lab pair    Off (paired)            36          +1.75%
+=================  ===================  =====  ==============
+
+The `consolidation CSV <consolidation.csv>`_ pairs all 432 medians by
+backend, execution mode, precision, workload and method. Positive changes
+mean longer runtimes. Each configuration has equal weight in the geometric
+mean of the time ratios. The image rows include 1080p and UHD. The
+additional forward measurements labelled **Off (paired)** use the batching
+of the gradient worker and are counted separately.
+
+**Individual timings.** Of 432 cases, 38 changed by at least 10% in
+either direction. We repeated 34 of those cases plus the compiled CMC
+case below, running the previous revision first and then reversing the
+order. The last six CSV columns give the number of calls per median,
+all four medians and the geometric mean change across the two rounds.
+Blank columns indicate that no two-round comparison was completed.
+The table above uses the full runs only.
+
+For compiled PyTorch on CPU, CMC with gradients took 796.65 ms on
+``250f1bff6`` and 797.89 ms on ``644861ad5`` for a 1080p float64 image
+(+0.16%). The two nine-call comparisons gave 799.79 vs 793.50 ms and
+783.20 vs 798.31 ms, respectively. The earlier slowdown relative to
+#4 predates consolidation.
+
+No slowdown of 10% or more appeared in both the full run and the
+two-round average for the cases we repeated. Individual measurements
+can vary substantially. For example, eager PyTorch CPU CIE94 gradients
+on 1080p float32 took 14.3% less time in the full run and 16.1% more
+in the repeats. Four eager PyTorch CPU float64 gradient cases had
+increases of 11–26% in the full run without completed repeats. These
+were 1080p CMC and all three UHD methods. The aggregate results do not
+rule out a change for any particular workload.
+
+Download `runtime.html <runtime.html>`_ and open it locally. Select #4 to
+see the two PR revisions for the selected gradient mode. The plotted
+series and `original timing CSV <runtime.csv>`_ retain their historical
+values. See `Compiled CMC after review`_ for the earlier slowdown and
+`NumPy UHD comparison with develop`_ for the cost of the hue checks.
 
 Original timing revisions
 -------------------------
@@ -22,11 +83,8 @@ These are geometric means of the before/after time ratios for 108 and 84
 matched configurations respectively. They cover both frame sizes and
 precisions, all three methods and all supported modes common to both fixes.
 
-Download `runtime.html <runtime.html>`_ and open it locally in a modern
-browser. It works offline. Choose an image size and precision, then hover
-over a commit to compare all three methods. The `timing CSV <runtime.csv>`_
-also includes paired forward measurements. See the `PyTorch guide
-<pytorch.rst>`_ for CPU compilation and CUDA Graph capture.
+See the `PyTorch guide <pytorch.rst>`_ for CPU compilation and CUDA Graph
+capture.
 
 What changed
 ------------
@@ -116,7 +174,7 @@ Compiled CMC after review
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 On 22 December 2026 we repeated all 432 measurements for **After speedups**
-using the `review fixes at 250f1bff6`_. Only one change of at least 10%
+using the `previous PR revision at 250f1bff6`_. Only one change of at least 10%
 persisted in direct comparisons with #4. **Compiled PyTorch on CPU took
 23.4% longer** to compute CMC distances and both Lab gradients for a
 1080p float64 frame. The figures and CSV retain the original #4 measurements.
@@ -169,6 +227,17 @@ It writes CSV to standard output and progress to standard error.
         --backends numpy jax torch cupy jax-cuda torch-cuda \
         > ../delta-e-runtime.csv
 
+To reproduce the module comparison, use the same workers with the two
+additional revisions. The output contains one row per revision and
+configuration. Match rows by all columns except version, revision and
+median time. Use the same CPU affinity for both revisions of each worker.
+
+.. code-block:: bash
+
+    python -m utilities.delta_e_benchmark.runtime --versions review consolidated \
+        --backends numpy cupy jax-cuda jax torch-cuda torch \
+        > ../delta-e-consolidation.csv
+
 Each call compares two seeded Lab arrays already on the target device.
 The workloads are a single pair, 1080p (1920 × 1080) and UHD (3840 × 2160),
 each in float32 and float64. The plots share one logarithmic scale in
@@ -198,9 +267,9 @@ and 10,000 pairs, run ``python -m utilities.delta_e_benchmark.small_batches
 Gradient accuracy after review
 ------------------------------
 
-The `review fixes at 250f1bff6 <https://github.com/lassefschmidt/colour/commit/250f1bff6613c7b01ca1dbb6eab4eef780d3bb86>`_
-were measured separately from the four timing revisions above. The new
-audit checks individual Lab partials even when the full gradient is
+The `previous PR revision at 250f1bff6 <https://github.com/lassefschmidt/colour/commit/250f1bff6613c7b01ca1dbb6eab4eef780d3bb86>`_
+and `consolidated implementation at 644861ad5`_ gave the same results.
+The audit checks individual Lab partials even when the full gradient is
 undefined. The original report skipped the whole pair in that case.
 
 The independent mpmath calculation checks six coordinates and three
@@ -210,7 +279,7 @@ for rounding and backend subnormal flushing. The smooth rows count
 each pair, method, precision and autodiff configuration once.
 
 ==========================================================  ===========  =======  =========
-Check                                                       Evaluations  #2       250f1bff6
+Check                                                       Evaluations  #2       644861ad5
 ==========================================================  ===========  =======  =========
 Distance outside reference tolerance                              4,446       84          0
 Distance gradient contains NaN at a smooth input                  3,966      698          0
@@ -293,7 +362,7 @@ Use ``gradients.csv`` for directional derivatives, ``observations.jsonl`` for
 the inputs and reference calculations, and ``metadata.json`` for the Git
 revisions, source hashes and device settings. All 72 trainable CMC weight
 checks passed. The 42 fingerprints include the additional pairs and the
-updated singular partials. A repeat run matched all 42. Exact fingerprints
+updated singular partials. Both revisions matched all 42. Exact fingerprints
 can vary with library versions and hardware.
 
 Measurement environment
@@ -303,7 +372,7 @@ The recorded runs used Linux, an Intel Core i9-14900K and a shared
 NVIDIA RTX 5000 Ada. Python was 3.14.10 with NumPy 2.5.5, mpmath 1.4.1,
 array-api-compat 1.16.0, array-api-extra 0.12.0, JAX/jaxlib 0.12.1,
 PyTorch 2.15.0+cu132 and CuPy 14.2.0. JAX had 64-bit support enabled.
-The original timing runs used eight performance cores for JAX and one
-for other workers. The full gradient audit used eight performance cores.
-The runner sets OpenMP and OpenBLAS to one thread.
+The original timings and consolidation check used eight performance
+cores for JAX and one for other workers. The full gradient audit used
+eight performance cores. The runner sets OpenMP and OpenBLAS to one thread.
 CPU affinity and GPU sharing can affect the timings.

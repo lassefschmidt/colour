@@ -22,6 +22,8 @@ VERSIONS = {
     "2": ("develop", "4e0015060374ef9001a539d62f68a7f442b94780"),
     "3": ("Before speedups", "36dfcfccb0625f8022b7533eb0378442f0fad19f"),
     "4": ("After speedups", "d45b2c880aecd754c2656577ccc607736bf5380b"),
+    "review": ("Before consolidation", "250f1bff6613c7b01ca1dbb6eab4eef780d3bb86"),
+    "consolidated": ("After consolidation", "644861ad5db31cbe518b21a6f88f077e5e0d2cca"),
 }
 BACKENDS = ("numpy", "jax", "torch", "cupy", "jax-cuda", "torch-cuda")
 METHODS = ("CIE 1994", "CIE 2000", "CMC")

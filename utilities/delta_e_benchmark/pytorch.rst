@@ -68,7 +68,13 @@ can trigger another compilation even with dynamic shapes.
 For CMC with gradients on a 1080p float64 frame, the compiled CPU call
 took 796.65 ms on ``250f1bff6``, up from 645.47 ms on ``d45b2c880``.
 The `follow-up measurements <runtime.rst#compiled-cmc-after-review>`_
-confirmed the slowdown in both revision orders.
+confirmed the slowdown in both revision orders. After consolidation,
+the same call took 797.89 ms on ``644861ad5``, a 0.16% increase over
+``250f1bff6``. Two nine-call checks showed changes of -0.79% and +1.93%
+when we reversed the order of the revisions. The earlier slowdown
+relative to ``d45b2c880`` was already present before consolidation.
+See the `module comparison <runtime.rst#module-consolidation>`_ for the
+complete set of timings and the numerical gradient checks.
 
 **Why the wrapper matters.** PyTorch's compiler front end can stop at
 Colour's method lookup and optional imports. Resolving the method first
@@ -138,7 +144,7 @@ connected to autograd. This API supports first-order differentiation.
 Returning distances and both Lab gradients
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The `runtime comparison <runtime.rst>`_ uses the following approach.
+The `runtime comparison`_ uses the following approach.
 It captures the forward call and the gradient of the sum in one graph.
 Each pair is independent, so each row of the two gradients belongs to the
 corresponding row of the inputs. The returned tensors are detached snapshots.
